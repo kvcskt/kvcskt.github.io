@@ -1,0 +1,98 @@
+---
+import '../styles/global.css';
+import SiteNav from '../components/SiteNav.astro';
+import ContactLinks from '../components/ContactLinks.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  email?: string;
+  schema?: unknown;
+}
+
+const {
+  title,
+  description,
+  image = '/images/ogi.png',
+  email,
+  schema,
+} = Astro.props;
+
+const pathname =
+  Astro.url.pathname.replace(/(?:\/index)?\.html$/, '').replace(/\/$/, '') ||
+  '/';
+const canonical = new URL(pathname, Astro.site);
+const socialImage = new URL(image, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
+    <link rel="apple-touch-icon" href="/images/webclip.png" />
+    <meta property="og:title" content={title} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    {description && <meta property="og:description" content={description} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:image" content={socialImage} />
+    {description && <meta name="twitter:description" content={description} />}
+    {schema && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(schema).replace(/</g, '\\u003c')}
+      />
+    )}
+    {import.meta.env.PROD && (
+      <>
+        <script
+          is:inline
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-0JRGRJ8YRE"
+        ></script>
+        <script is:inline>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            window.dataLayer.push(arguments);
+          }
+          gtag('js', new Date());
+          gtag('config', 'G-0JRGRJ8YRE');
+        </script>
+      </>
+    )}
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-40 focus:bg-paper focus:p-3"
+    >
+      Skip to content
+    </a>
+    <SiteNav />
+    <main id="main" tabindex="-1" class="relative z-10 overflow-clip bg-paper">
+      <slot />
+    </main>
+    <div id="contact" tabindex="-1" class="relative z-10 scroll-mt-header">
+      <span id="contact1" class="absolute"></span>
+    </div>
+    <footer
+      aria-labelledby="contact-heading"
+      class="page-section sticky bottom-0 grid min-h-[300px] content-start gap-5 bg-ink text-cream tablet:grid-cols-2 tablet:gap-editorial-gap tablet:pt-[7%] wide:pt-[5%]"
+    >
+      <h2 id="contact-heading" class="m-0 text-paper">
+        contact
+      </h2>
+      <div class="grid content-start justify-items-start compact:max-tablet:grid-flow-col compact:max-tablet:grid-rows-2">
+        <ContactLinks email={email} />
+      </div>
+    </footer>
+  </body>
+</html>

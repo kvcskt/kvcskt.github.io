@@ -1,0 +1,457 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+---
+
+<ProjectLayout
+  title="Kata Kovács | Georgs Bio-Bauern"
+  description="Georg Thalhammer’s company specializes in organic agriculture, focusing on the cultivation and distribution of high-quality organic vegetables, particularly pumpkins and pumpkin-based products."
+  image="/images/georg_site_v2.jpg"
+>
+  <Fragment slot="title">
+    Georgs
+    <br />
+    Bio-Bauern
+  </Fragment>
+  <div>
+    <div class="mt-4 w-full mb-8 tablet:mb-16 max-tablet:mb-8">
+      <ResponsiveImage
+        src="/images/Hokkaido-nah-2_resize.jpg"
+        sizes="(max-width: 479px) 94vw, (max-width: 767px) 95vw, (max-width: 991px) 96vw, (max-width: 1439px) 97vw, (max-width: 1919px) 98vw, 66vw"
+        alt="Kata Kovács | Georgs Bio-Bauern cover"
+        fetchpriority="high"
+        class="w-full h-auto"
+      />
+    </div>
+    <div class="editorial-grid">
+      <div>
+        <h2 class="section-label">the context</h2>
+      </div>
+      <div class="min-w-0">
+        <div class="mb-6 tablet:mb-8">
+          <section class="mb-8">
+            <h3>the client</h3>
+            <p class="mb-4">
+              Georg Thalhammer’s company specializes in organic agriculture,
+              focusing on the cultivation and distribution of high-quality
+              organic vegetables, particularly pumpkins and pumpkin-based
+              products. The company
+              <br />
+              emphasizes sustainable farming practices, supporting biodiversity,
+              soil health, and eco- friendly production. Their product range
+              includes pumpkin purees, pumpkin seed oils, spreads, and other
+              organic goods, all
+              <br />
+              crafted with a commitment to quality and environmental
+              responsibility.
+            </p>
+            <a
+              href="https://www.georgs-biobauern.de/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-button"
+            >
+              visit website
+            </a>
+          </section>
+          <section class="mb-8">
+            <h3>the goal</h3>
+            <p>
+              For the new website and webshop, our goal was to create a
+              comprehensive online platform that blended brand storytelling with
+              a seamless shopping experience. We not only redesigned the
+              presentational site to communicate the company’s values and
+              showcase its organic product range, but also developed a fully
+              integrated webshop. This new feature allowed customers to explore
+              and purchase not just Georgs Bio-Bauern but other bio products
+              directly from the website.
+              <br />
+              <br />
+              My focus was on{' '}
+              <strong>
+                intuitive navigation between the presentational site and the
+                webshop, clear shop architecture
+              </strong>
+              , mobile compatibility, making it easy for eco-conscious consumers
+              to connect with the brand and make informed purchases in a smooth,
+              engaging digital environment.
+            </p>
+          </section>
+          <section class="mb-8">
+            <h3>my role</h3>
+            <p>
+              As UX/UI designer and web developer I was responsible for
+              designing the user interface for the webshop and developing it.
+              <br />
+              <br />
+              <strong>
+                • digital wireframing
+                <br />• responsive UI design
+                <br />• high-fidelity prototyping
+                <br />• webdevelopment
+              </strong>
+            </p>
+          </section>
+        </div>
+      </div>
+      <div>
+        <h2 class="section-label">the approach</h2>
+      </div>
+      <div class="min-w-0">
+        <div>
+          <div>
+            <section class="mb-8">
+              <h3>the target audience</h3>
+              <p>
+                Both first time and returning customers, organic consumers,
+                trend seeker, fine food lover, people with allergies, people who
+                want products directly from the producer.
+                <br />
+                ~15-20 visitor/day
+              </p>
+            </section>
+            <section class="mb-8">
+              <h3>structure and feature analysis</h3>
+              <p>
+                The following features were considered during the planing phase:
+                <br />• Product filtering
+                <br />• Different product variants
+                <br />• Shipping options
+                <br />• Payment methods
+                <br />• Out of stock orders, notification when back in stock
+                <br />• Guest checkout and registration
+                <br />• Promo codes and coupons
+                <br />
+                <br />
+                <strong>Navigation</strong>
+                <br />A key challenge I encountered was establishing effective
+                navigation between the main site and the shop, which operates
+                under the same domain and brand but needed to remain distinct.
+                After research, I developed a solution using two separate
+                navigation bars with consistent styling to provide a cohesive
+                user experience. This approach ensures users always understand
+                their location within the site, with each menu offering direct
+                access to the other page.
+              </p>
+            </section>
+            <section class="mb-8">
+              <h3>E-commerce options</h3>
+              <p>
+                <strong>
+                  Option 1: Webflow Ecommerce
+                  <br />
+                </strong>
+                Webflow eCommerce is a highly customizable, design-centric
+                platform ideal for small to medium-sized stores, offering full
+                visual control
+                <br />
+                and CMS integration. However, it has limitations in advanced
+                eCommerce features like multi-currency support, inventory
+                management, and limited payment options, making it less scalable
+                for larger businesses.
+                <br />
+                <br />
+                <strong>
+                  Option 2: Webflow + Foxy
+                  <br />
+                </strong>
+                Foxy with Webflow CMS combines design flexibility with powerful
+                eCommerce features, making it ideal for businesses with advanced
+                <br />
+                product needs, varied payment options, or recurring payments.
+                However, it involves setup complexity, and an external checkout
+                experience.
+                <br />
+                <br />
+                The final choice was made in favour of Foxy for its flexibility
+                with product variants, wide range of payment gateways, robust
+                security, and cost-effectiveness.
+              </p>
+            </section>
+            <section class="mb-8">
+              <h3>the check-out process</h3>
+              <p>
+                <strong>1. Basket overview:</strong> product name, amount, unit
+                price, total price
+                <br />
+                Option to enter voucher code and note.
+                <br />
+                <strong>2. Write Shipping address</strong> and Billing address
+                separatelly (if it is different).
+                <br />
+                Update shipping costs based on the address.
+                <br />
+                Select shipping method.
+                <br />
+                <strong>3. Select payment method</strong>: PayPal (creditcard),
+                prepay (bank transfer), cash on delivery.
+                <br />
+                <strong>4. Overview and confirm</strong>
+                <br />
+                Agree to privacy policy and subscribe to newsletter and
+                promotions.
+                <br />
+                <strong>5. Thank you page</strong>, confirmation email.
+              </p>
+            </section>
+            <div>
+              <h3>the sitemap</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="desktop:col-span-2">
+        <img
+          src="/images/sitemap.svg"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          class="w-full bg-[#f9f6f2] py-12.5 mb-6 tablet:mb-8 h-auto"
+        />
+      </div>
+      <div></div>
+      <div class="min-w-0">
+        <div>
+          <div>
+            <h3>high-fidelity prototype in Figma</h3>
+          </div>
+        </div>
+      </div>
+      <div class="desktop:col-span-2">
+        <ResponsiveImage
+          src="/images/prototype.png"
+          sizes="(max-width: 767px) 100vw, (max-width: 991px) 44vw, (max-width: 1439px) 47vw, (max-width: 1919px) 48vw, 33vw"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          class="w-full bg-[#f9f6f2] py-12.5 h-auto"
+        />
+      </div>
+      <div>
+        <h2 class="section-label">Webflow implementation</h2>
+      </div>
+      <div class="min-w-0">
+        <div class="mb-6 tablet:mb-8">
+          <div class="mb-8">
+            <p>
+              Webflow as a no-code design and development tool known for its
+              flexibility and control over design elements. Webflow’s Designer
+              was used to build the layout and styling while ensuring responsive
+              design across devices.
+            </p>
+          </div>
+          <section class="mb-8">
+            <h3>the setup, structure</h3>
+            <p>
+              The first step of the shop setup was creating the{' '}
+              <strong>CMS collections for products and its variants</strong>.
+              Other collections for fresh items, news, recipes, team members,
+              certificates were previously set up during the implementation of
+              the presentational website.
+              <br />
+              <br />
+              The <strong>Products</strong> collection stores data describing
+              the different products. Every product has one or more variants
+              linked to them, that are stored
+              <br />
+              in the <strong>Product variants</strong> collection (ex. size
+              variations). Each variant has an article number, inventory and
+              price. The inventory management of variants is done by Foxy.
+              <br />
+              <br />
+              Since the webshop sells both Georgs Bio-Bauern products and items
+              from other brandsas a reseller, products are organized into{' '}
+              <strong>Categories</strong> that form the main structure of the
+              the setup, structure shop. These categories are also reflected in
+              the layout of the shop’s submenu.
+              <br />
+              <br />
+              <strong>
+                Account dashboard
+                <br />
+              </strong>
+              A dedicated customer dashboard page was created to serve as the
+              hub for account management, with data — such as order history and
+              account details — loaded directly from Foxy.
+            </p>
+          </section>
+          <section class="mb-8">
+            <h3>the details</h3>
+            <p>
+              The product thumbnails and product subpages required careful
+              attention to detail.
+              <br />
+              <br />
+              <strong>Thumbnails</strong> needed to display discounted prices
+              when applicable, which was achieved using conditional visibility,
+              and the unit price was shown on hover.
+              <br />
+              <br />
+              <strong>The product subpage</strong> provides an in-depth view of
+              each product, including a detailed description, information about
+              shipping (important for frech products), gallery of product
+              images, ingredients and nutritional values. Additionally, each
+              product page features a section with recipes incorporating that
+              specific product.
+            </p>
+          </section>
+          <section class="mb-8">
+            <h3>testing and optimization</h3>
+            <p>
+              <strong>
+                Responsiveness
+                <br />
+              </strong>
+              Webflow provides standard breakpoints (4 desktop sizes, tablet,
+              mobile landscape, mobile portrait). I applied layout adjustments
+              on each screensize for responsiveness to improve UX.
+              <br />
+              <strong>
+                <br />
+                Image optimization
+                <br />
+              </strong>
+              For faster load times I compressed images with size bigger that
+              800KB and used lazy loading. I implemented a loading screen that
+              shows if the
+              <br />
+              page loads slower.
+              <br />
+              <strong>
+                <br />
+                Consistency
+                <br />
+              </strong>
+              I built reusable components for navigation, footer with Webflow’s
+              Symbols feature and used a previously set up global style system
+              for typography, colors, buttons, and form, thatcan adapt across
+              multiple breakpoints, saving development time and ensuring
+              consistency.
+              <br />
+              <br />
+              <strong>
+                SEO and Accessibility
+                <br />
+              </strong>
+              For the products Title tag, Meta description, and Open graph
+              images were retrieved from the Product collection. Descriptive alt
+              texts were used for all images.
+            </p>
+          </section>
+        </div>
+      </div>
+      <div>
+        <h2 class="section-label">Foxy webshop implementation</h2>
+      </div>
+      <div class="min-w-0">
+        <div class="mb-6 tablet:mb-8">
+          <div class="mb-8">
+            <p>
+              Foxy is a powerful e-commerce integration that allows payment and
+              checkout experiences within Webflow. It’s flexibility allows
+              the customization of product management with inventory handling,
+              shopping cart, and checkout processes, enhancing the user
+              experience.
+            </p>
+          </div>
+          <section class="mb-8">
+            <h3>the integration process</h3>
+            <p>
+              The integration process started by installing Foxy in Webflow by
+              adding a code snippet. Next for the Cart and checkout the
+              following features were implemented:
+              <br />
+              <strong>• Create a purchase form with purchase button</strong>
+              <br />
+              <strong>• Setup a mini-cart</strong> that is always accessible
+              from the menu to offer a smooth shopping experience.
+              <br />• Display and <strong>update cart quantity</strong> and
+              optionally the order total with custom attributes.
+              <br />
+              <strong>• Customize chechout page</strong> to build trust.
+              <br />
+              <strong>• Manage product inventory</strong> after successfull
+              purchases.
+              <br />
+              <strong>• Send different branded email confirmations</strong>{' '}
+              based on payment selection.
+              <br />
+              <strong>• Set up coupons an vouchers</strong> for the Gift items
+              and for future sale periods.
+              <br />
+              <strong>• Set up shipping options</strong>
+              <br />
+              <br />
+              <strong>
+                Extra functionality
+                <br />
+              </strong>
+              Free shipping for purchases over 99€.
+              <br />
+              Free sauce for purchases over 60€.
+            </p>
+          </section>
+          <section class="mb-8">
+            <h3>payment and security</h3>
+            <p>
+              The shop uses PayPal as a payment gateway, beside bank transfers.
+              This offers a secure checkout with SSL encryption to ensure a safe
+              shopping experience.
+            </p>
+          </section>
+          <section class="mb-8">
+            <h3>testing and optimization</h3>
+            <p>
+              The website has gone through a thorough testing process to ensure
+              all elements functioned smoothly, especially in the cart and
+              checkout flows, sometimes with live support from Foxys Support
+              Team.
+              <br />
+              <br />
+              As final step before launch I set up redirects from the old urls
+              to the current domain to make sure all customers find their way to
+              the new site.
+            </p>
+          </section>
+          <section class="mb-8">
+            <h3>conclusions</h3>
+            <p class="mb-4">
+              At the end of the implementation, I provided the client with a
+              comprehensive guide for managing their products independently. I
+              continue to offer ongoing support to address occasional
+              transaction errors.
+              <br />
+              <br />
+              Foxy and Webflow support analytics tracking, and the scalability
+              of this implementation, making it adaptable for future business
+              needs.
+              <br />
+              <br />
+              <strong>4,96 score</strong> on Trusted shops.
+              <br />
+            </p>
+            <a
+              href="https://www.georgs-biobauern.de/shop"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-button"
+            >
+              visit webshop
+            </a>
+          </section>
+        </div>
+      </div>
+      <div class="desktop:col-span-2">
+        <ResponsiveImage
+          src="/images/K%C3%BCrbisgro%C3%9Fkisten_resize.jpg"
+          sizes="(max-width: 767px) 100vw, (max-width: 991px) 470.1484375px, (max-width: 1439px) 47vw, (max-width: 1919px) 48vw, 33vw"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          class="w-full h-auto"
+        />
+        <div class="hairline" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</ProjectLayout>

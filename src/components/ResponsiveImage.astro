@@ -1,0 +1,48 @@
+---
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'srcset' | 'width' | 'height'> {
+  src: string;
+  alt: string;
+  widths?: number[];
+}
+
+const {
+  src,
+  widths = [320, 480, 800, 1200, 1600, 2400],
+  sizes = '(min-width: 1920px) 66vw, 100vw',
+  loading = Astro.props.fetchpriority === 'high' ? 'eager' : 'lazy',
+  decoding = 'async',
+  ...attrs
+} = Astro.props;
+
+const masters = import.meta.glob<ImageMetadata>('../assets/images/*', { import: 'default' });
+const load = masters[`../assets${decodeURIComponent(src)}`];
+if (!load) throw new Error(`Missing image master: ${src}`);
+
+const master = await load();
+const width = Math.min(master.width, widths[2] ?? widths[0]);
+const height = Math.round(width * master.height / master.width);
+const format = master.format === 'avif' ? 'avif' : 'webp';
+const image = await getImage({
+  src: master,
+  width,
+  height,
+  widths,
+  format,
+  quality: format === 'avif' ? 58 : 85,
+});
+---
+
+<img
+  src={image.src}
+  srcset={image.srcSet.attribute}
+  {sizes}
+  width={master.width}
+  height={master.height}
+  {loading}
+  {decoding}
+  {...attrs}
+/>

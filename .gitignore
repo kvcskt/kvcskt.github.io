@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.visual-diff/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.log

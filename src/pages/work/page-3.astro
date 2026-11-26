@@ -1,0 +1,54 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import ProjectAnimation from '../../components/ProjectAnimation.astro';
+---
+
+<ProjectLayout title="Page 3" image="/images/sod_site.jpg">
+  <Fragment slot="title">
+    Urban Eye
+    <br />
+    Film Festival
+  </Fragment>
+  <div>
+    <div class="mt-4 w-full mb-8 tablet:mb-16 max-tablet:mb-8">
+      <ProjectAnimation
+        src="/documents/desktop-intro-loop_2.json"
+        label="Page 3 animation"
+        width={2300}
+        height={1294}
+      />
+    </div>
+    <div class="editorial-grid desktop:col-start-2">
+      <div class="min-w-0">
+        <div class="mb-6 tablet:mb-8">
+          <p>
+            Stories of Data is a Power BI Data Analytics Agency specializing in
+            data analytics and visualizations. They're trying to understand the
+            world through data and needed a visual identity that shows and a
+            website that showcases their projects.
+          </p>
+        </div>
+        <div class="mb-6 tablet:mb-8">
+          <p class="font-bold">Client</p>
+          <p>Stories of Data</p>
+        </div>
+        <div class="mb-6 tablet:mb-8">
+          <p class="font-bold">Role</p>
+          <p>UX Design, front-end development</p>
+        </div>
+        <div class="mb-6 tablet:mb-8">
+          <p class="font-bold">Date</p>
+          <p>2023</p>
+        </div>
+        <a
+          href="https://www.storiesofdata.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="project-button"
+        >
+          visit website
+        </a>
+      </div>
+    </div>
+  </div>
+</ProjectLayout>

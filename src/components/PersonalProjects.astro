@@ -1,0 +1,45 @@
+---
+import ResponsiveImage from './ResponsiveImage.astro';
+
+const projects = [
+  {
+    title: 'film photography',
+    href: '/film-photography',
+    image: '76040003.jpg',
+  },
+  {
+    title: 'wedding stationery',
+    href: '/wedding-stationery',
+    image: 'VLT08333.jpg',
+  },
+];
+---
+
+<section class="page-section" aria-labelledby="personal-projects">
+  <h2
+    id="personal-projects"
+    class="mt-0 text-section font-normal compact:text-8xl tablet:text-9xl wide:text-display"
+  >
+    personal projects
+  </h2>
+  <div class="mt-[5%] grid gap-5 compact:gap-editorial-gap tablet:grid-cols-2">
+    {projects.map(({ title, href, image }) => (
+      <a href={href} class="group block pb-5 no-underline">
+        <ResponsiveImage
+          src={`/images/${image}`}
+          alt=""
+          sizes="(min-width: 1920px) 33vw, (min-width: 768px) 50vw, 100vw"
+          widths={[320, 480, 800, 1200, 1600]}
+          class="mb-5 aspect-video w-full border border-ink object-cover"
+        />
+        <div class="flex items-center justify-between gap-4 max-compact:items-end">
+          <h3 class="editorial-heading mb-0 text-ink">{title}</h3>
+          <span class="flex shrink-0 items-center gap-2.5 text-ink group-hover:underline">
+            see more{' '}
+            <img src="/images/Group-1.svg" alt="" width="20" height="20" />
+          </span>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>

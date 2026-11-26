@@ -1,0 +1,72 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+import MotionImage from '../../components/MotionImage.astro';
+---
+
+<ProjectLayout
+  title="Kata Kovács | Quanta"
+  description="fictional brand for a wine family"
+  image="/images/cover.jpg"
+>
+  <Fragment slot="title">Quanta</Fragment>
+  <div>
+    <div class="mt-4 w-full mb-8 tablet:mb-16 max-tablet:mb-8">
+      <div class="space-y-0 [&amp;_figcaption]:text-center">
+        <figure
+          class="mx-auto table w-full text-center"
+          style="max-width:3878px"
+        >
+          <div>
+            <ResponsiveImage
+              src="/images/cover.jpg"
+              alt="Kata Kovács | Quanta cover"
+              fetchpriority="high"
+              class="mt-4 w-full h-auto"
+            />
+          </div>
+        </figure>
+      </div>
+    </div>
+    <div class="editorial-grid border-b border-ink pb-8 tablet:pb-12 desktop:col-start-2">
+      <div class="min-w-0">
+        <div class="mb-6 tablet:mb-8">
+          <p>
+            You start with a sip and the tingling begins to unfold into
+            interfering waves of taste. Quanta, the plural form of quantum,
+            represents the interaction of indivisible units emerging to form a
+            whole, a sum greater than its parts. The brand was an experiment
+            created as part of my studies for a fictional wine family.
+          </p>
+        </div>
+        <div class="mb-6 tablet:mb-8">
+          <p class="font-bold">Client</p>
+          <p>Quanta wine producer (fictional)</p>
+        </div>
+        <div class="mb-6 tablet:mb-8">
+          <p class="font-bold">Role</p>
+          <p>visual identity, packaging design</p>
+        </div>
+        <div class="mb-6 tablet:mb-8">
+          <p class="font-bold">Date</p>
+          <p>2020</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mt-20">
+    <div class="space-y-0 [&amp;_figcaption]:text-center">
+      <figure class="mx-auto table w-full text-center" style="max-width:1400px">
+        <div>
+          <MotionImage
+            src="/images/quanta.gif"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </figure>
+      <p></p>
+    </div>
+  </div>
+</ProjectLayout>

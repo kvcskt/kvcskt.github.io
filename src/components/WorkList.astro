@@ -1,0 +1,64 @@
+---
+interface Project {
+  href: string;
+  title: string;
+  description: string;
+  tags: string[];
+}
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+---
+
+<ul role="list" class="grid gap-2.5">
+  {projects.map(({ href, title, description, tags }, index) => (
+    <li
+      class:list={[
+        'border-b border-ink pb-2.5',
+        index === 0 && 'first-project',
+      ]}
+    >
+      <a
+        href={href}
+        class="group flex flex-col items-start gap-1.25 text-sm no-underline compact:flex-row compact:items-center compact:gap-5 compact:py-5 tablet:grid tablet:grid-cols-2 tablet:gap-editorial-gap tablet:py-2.5"
+      >
+        <span aria-hidden="true" class="editorial-heading text-muted">
+          {String(index + 1).padStart(2, '0')}
+        </span>
+        <div class="flex w-full items-center justify-between gap-3 max-compact:items-end">
+          <div class="flex flex-col items-start gap-2">
+            <h3 class="m-0 text-ink">{title}</h3>
+            <p class="text-ink">{description}</p>
+            <ul
+              role="list"
+              aria-label="Disciplines"
+              class="flex flex-wrap gap-2"
+            >
+              {tags.map((tag) => (
+                <li class="border border-rule px-3 py-1 text-[0.8rem]/5 text-ink">
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <img
+            src="/images/Group-1.svg"
+            alt=""
+            width="30"
+            height="30"
+            class="shrink-0 max-compact:mb-2 max-compact:w-5 motion-safe:transition-transform motion-safe:group-hover:translate-x-1"
+          />
+        </div>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .first-project > a {
+    padding-top: 0;
+  }
+</style>

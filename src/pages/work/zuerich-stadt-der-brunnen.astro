@@ -1,0 +1,217 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+---
+
+<ProjectLayout
+  title="Stadt der Brunnen: UI Design for Zurich's Fountains"
+  description="UX/UI project at ZHdK: an interactive map and custom fountain paths that turn open data from Zurich's art collection into a walkable gallery."
+  image="/images/KataKovacs_Riffraff_original.jpg"
+>
+  <Fragment slot="title">
+    Zürich,
+    <br />
+    Stadt der Brunnen
+  </Fragment>
+  <div>
+    <div class="mt-4 w-full mb-8 tablet:mb-16 max-tablet:mb-8">
+      <ResponsiveImage
+        src="/images/KataKovacs_Riffraff_original.jpg"
+        alt="Original hero of the website of Cinema Riffraff/Houdini"
+        fetchpriority="high"
+        class="w-full h-auto"
+      />
+    </div>
+    <div class="editorial-grid desktop:col-start-2">
+      <div>
+        <h2 class="section-label">the context</h2>
+      </div>
+      <div class="min-w-0">
+        <div class="mb-6 tablet:mb-8">
+          <section class="mb-8">
+            <h3>the client</h3>
+            <p class="mb-6 tablet:mb-8">
+              Zürich, Stadt der Brunnen was a CAS UX/UI project at ZHdK. The
+              brief was to create a website that showcases open data from
+              opendata.swiss. We used the City of Zurich’s art collection
+              dataset to build an interactive map of the city’s artistic and
+              historical fountains. Visitors can put together their own path
+              from fountain to fountain and discover each one’s history,
+              architecture and artistic details.
+            </p>
+          </section>
+          <section class="mb-8">
+            <h3>the goal</h3>
+            <p>
+              We wanted to highlight Zurich’s fountains and let art lovers from
+              around the world experience them as an open-air gallery. We
+              planned three features:
+            </p>
+            <br />• Interactive map: it shows the fountains from the city’s art
+            collection.
+            <br />• Detail view: clicking a fountain opens its description in a
+            modal window.
+            <br />• Fountain path (“Brunnenpfad”): users build their own path,
+            the map guides them from fountain to fountain, and the current next
+            fountain always appears in the detail view.
+          </section>
+          <section class="mb-8">
+            <h3>my role</h3>
+            <p>
+              I worked in a team of three with Angelo Gramatica and Shirin
+              Debirzadeh over four months: concept, wireframes, UI design and
+              prototyping.
+              <br />
+              <br />
+              <strong>
+                • UI design of the grid
+                <br />• Ui design of the detail view
+                <br />• UI design of the map
+              </strong>
+            </p>
+            <br />
+            <p>
+              <br />
+              <strong>Tools:</strong> Figma, Photoshop (image editing)
+              <br />
+              <strong>Deliverables:</strong> functional prototype, mockups,
+              documentation
+            </p>
+          </section>
+        </div>
+      </div>
+      <div>
+        <h2 class="section-label">the approach</h2>
+      </div>
+      <div class="min-w-0">
+        <div>
+          <div class="mb-6 tablet:mb-8">
+            <h3>target audience</h3>
+            <p>
+              Art-interested people of all ages: Zurich residents, Swiss
+              tourists, international visitors, school classes and culture
+              lovers.
+            </p>
+          </div>
+        </div>
+        <div class="mb-6 tablet:mb-8">
+          <section class="mb-8">
+            <h3>the problem</h3>
+            <p class="mb-4">
+              This project didn’t start from a user problem. We wanted to create
+              something that highlights Zurich’s fountains, and open data was
+              the starting material. The challenge was turning a dataset into an
+              experience people want to explore. The art collection’s website
+              didn’t offer the background information on each fountain that
+              makes a walk worthwhile, so we had to build that content
+              ourselves. We also had to decide how a visitor could pick a
+              handful of fountains from a very large number and discover them in
+              a sensible order.
+              <br />
+              <br />
+            </p>
+          </section>
+        </div>
+      </div>
+      <div>
+        <h2 class="section-label">the process</h2>
+      </div>
+      <div class="min-w-0">
+        <div class="mb-6 tablet:mb-8">
+          <div class="mb-8">
+            <p class="mb-4">
+              We started with a wireframe, and each of us designed a homepage
+              from it. We explored a lot, but the designs drifted further from
+              the wireframe, and it became hard to settle on a visual direction.
+              In a team of three with different opinions, we couldn’t decide. We
+              also loved some designs that didn’t fit the chosen direction, and
+              letting them go was difficult. So we took two steps back and began
+              again with new wireframes that defined the basic functionality.
+              Angelo and I built the homepage on top of them, and Shirin created
+              the Brunnenwissen page.
+              <br />
+              <br />
+              Because the art collection’s site lacked fountain details, I
+              gathered interesting information on each fountain myself. The
+              Brunnenwissen content was written from a Brunnenguide brochure,
+              and we pre-edited the images in Photoshop. For the brand, we
+              wanted to keep the elegant look of Zurich’s own brand but add a
+              fresh twist with pink and red highlight colours. The simple
+              typeface balances the detailed, very diverse look of the
+              fountains.
+            </p>
+            <br />
+            <br />
+            <ResponsiveImage
+              src="/images/KataKovacs_Riffraff_nav.webp"
+              sizes="(max-width: 479px) 47vw, (max-width: 767px) 62.4765625px, (max-width: 991px) 22vw, (max-width: 1279px) 23vw, (max-width: 1919px) 24vw, 16vw"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              class="mb-6 tablet:mb-8"
+            />
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2 class="section-label">the outcome</h2>
+      </div>
+      <div class="min-w-0">
+        <div class="mb-6 tablet:mb-8">
+          <div class="mb-8">
+            <p>
+              The prototype is a two-view homepage. The first view is a grid of
+              Zurich’s historical fountains, where users can click a fountain
+              for more information and add it to their own path. The second view
+              is a map showing the selected fountains linked by a path, ready to
+              be discovered. Users can add or remove fountains there too, and
+              share the path via a link. Shirin’s Brunnenwissen page adds
+              background facts about the fountains, such as how their water is
+              supplied.
+              <br />
+              <br />
+              We ran out of time to test the prototype with users, so it remains
+              an untested proposal.
+              <br />
+              <br />
+              What we took away:
+              <br />
+              <br />
+              <strong>• Teamwork:</strong> a team of three brings many ideas and
+              needs clear project leadership.
+              <br />
+              <strong>• Focus:</strong> take the bird’s-eye view, reduce, and
+              kill your darlings.
+              <br />
+              <strong>• Foundation:</strong> a strong foundation is essential,
+              which is why starting over from the wireframe paid off.
+              <ResponsiveImage
+                src="/images/KataKovacs_Riffraff_webshop.jpg"
+                sizes="(max-width: 479px) 47vw, (max-width: 767px) 62.4765625px, (max-width: 991px) 22vw, (max-width: 1279px) 23vw, (max-width: 1919px) 24vw, 16vw"
+                alt="Redesigned webshop of the Cinema Riffraff/Houdini"
+                loading="lazy"
+                decoding="async"
+                class="mb-6 tablet:mb-8"
+              />
+              <br />
+              <br />
+              <br />
+              <br />
+            </p>
+            <br />
+            <br />
+            <a
+              href="https://www.figma.com/proto/N4tivDZ1kuLW8oNdUDBE59/UX-Projekt---Kino-RiffRaff-Houdini?node-id=213-2394&amp;t=YLnVF9B4E8fuFCcK-1"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-button"
+            >
+              Prototype
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hairline" aria-hidden="true"></div>
+</ProjectLayout>

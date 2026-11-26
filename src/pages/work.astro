@@ -1,0 +1,106 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import workProjects from '../data/work-projects';
+import WorkList from '../components/WorkList.astro';
+import ArchiveList from '../components/ArchiveList.astro';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Kata Kovács | work',
+  description:
+    'Portfolio of Kata Kovács, a digital designer and web developer.',
+  url: '/work',
+  about: {
+    '@type': 'Person',
+    name: 'Kata Kovács',
+    jobTitle: 'Digital Designer and Web Developer',
+    email: 'hello@katakovacs.com',
+    telephone: '+40748503402',
+    sameAs: [
+      'https://www.linkedin.com/in/kata-kov%C3%A1cs-85a8a51b6/',
+      'https://www.instagram.com/kvcskt/',
+    ],
+  },
+  hasPart: [
+    {
+      '@type': 'CreativeWork',
+      name: 'Georgs Bio-Bauern - Pesto Label Redesign',
+      description: 'Handcrafted illustration for a hand-harvested product.',
+      genre: ['Label design', 'Illustration'],
+      url: '/work/georgs-bio-bauern-pesto-label-redesign',
+    },
+    {
+      '@type': 'CreativeWork',
+      name: 'Urban Eye Film Festival',
+      description: 'City and cinema, reimagined edition after edition.',
+      genre: ['Key visual', 'Brand materials'],
+      url: '/work/urban-eye-film-festival',
+    },
+    {
+      '@type': 'CreativeWork',
+      name: 'Think Bold Studio',
+      description:
+        'Premium packaging studio, rebuilt online to match its craft.',
+      genre: 'Webflow',
+      url: '/work/think-bold-studio',
+    },
+    {
+      '@type': 'CreativeWork',
+      name: 'SepsiRUN',
+      description:
+        'A new running festival, branded from the start line to the finish.',
+      genre: ['Webflow', 'Brand & SM materials'],
+      url: '/work/sepsirun',
+    },
+    {
+      '@type': 'CreativeWork',
+      name: 'Pikura',
+      description: 'Organic farming, brought online — from field to checkout.',
+      genre: ['UX/UI design', 'Webflow'],
+      url: '/work/pikura',
+    },
+    {
+      '@type': 'CreativeWork',
+      name: 'Georgs Bio-Bauern webshop',
+      description: 'Organic farming, brought online, from field to checkout.',
+      genre: ['UX/UI design', 'Webflow'],
+      url: '/work/georgs-bio-bauern',
+    },
+    {
+      '@type': 'CreativeWork',
+      name: 'chalkpaint.ro',
+      description:
+        'From cluttered blog to editorial magazine: restructured to inspire.',
+      genre: 'UX/UI design',
+      url: '/work/chalkpaint-ro',
+    },
+    {
+      '@type': 'CreativeWork',
+      name: 'Stories of Data',
+      description: 'A website built to tell the stories behind the data.',
+      genre: ['UX/UI design', 'Webflow'],
+      url: '/work/stories-of-data',
+    },
+  ],
+};
+---
+
+<SiteLayout
+  title="Kata Kovács | work"
+  description="A collection of branding, UX/UI, and Webflow development projects by Kata Kovács, from visual identities to e-commerce and data-driven platforms."
+  {schema}
+>
+  <section id="portfolio" class="page-section pt-62.5">
+    <h1 class="mb-0 leading-[.8]">work</h1>
+    <div class="mt-20 mb-8">
+      <WorkList projects={workProjects.work} />
+    </div>
+  </section>
+  <section class="page-section">
+    <h2 class="mb-0 leading-[.8]">web archive</h2>
+    <div class="mt-[5%]">
+      <ArchiveList />
+    </div>
+  </section>
+</SiteLayout>

@@ -1,0 +1,61 @@
+---
+interface Props {
+  src: string;
+  label: string;
+  width: number;
+  height: number;
+}
+
+const { src, label, width, height } = Astro.props;
+---
+
+<div data-animation={src} class="relative mt-4 bg-paper">
+  <div
+    role="img"
+    aria-label={label}
+    data-artwork
+    style={`aspect-ratio: ${width} / ${height}`}
+  ></div>
+  <button
+    type="button"
+    data-playback
+    hidden
+    class="absolute right-2 bottom-2 cursor-pointer border border-ink bg-paper px-3 py-1.5 text-ink"
+  >
+    Pause animation
+  </button>
+</div>
+
+<script>
+  import lottie from 'lottie-web/build/player/lottie_light';
+
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  for (const root of document.querySelectorAll<HTMLElement>(
+    '[data-animation]',
+  )) {
+    const artwork = root.querySelector<HTMLElement>('[data-artwork]')!;
+    const button = root.querySelector<HTMLButtonElement>('[data-playback]')!;
+    const player = lottie.loadAnimation({
+      container: artwork,
+      path: root.dataset.animation,
+      renderer: 'svg',
+      autoplay: !motion.matches,
+      loop: true,
+      rendererSettings: { progressiveLoad: true },
+    });
+    player.addEventListener('DOMLoaded', () => {
+      button.hidden = false;
+      if (motion.matches) player.goToAndStop(0, true);
+      button.textContent = player.isPaused
+        ? 'Play animation'
+        : 'Pause animation';
+    });
+    button.addEventListener('click', () => {
+      if (player.isPaused) player.play();
+      else player.pause();
+      button.textContent = player.isPaused
+        ? 'Play animation'
+        : 'Pause animation';
+    });
+  }
+</script>

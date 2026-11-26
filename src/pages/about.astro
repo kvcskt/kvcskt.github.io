@@ -1,0 +1,369 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import MotionImage from '../components/MotionImage.astro';
+import PersonalProjects from '../components/PersonalProjects.astro';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  name: 'Kata Kovács | about',
+  url: '/about',
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Kata Kovács',
+    jobTitle: 'Creative Developer',
+    description:
+      'Digital designer and web developer specializing in Webflow development, accessibility, and SEO best practices',
+    email: 'hello@katakovacs.com',
+    telephone: '+40748503402',
+    sameAs: [
+      'https://www.linkedin.com/in/kata-kov%C3%A1cs-85a8a51b6/',
+      'https://www.instagram.com/kvcskt/',
+    ],
+    knowsLanguage: [
+      {
+        '@type': 'Language',
+        name: 'Hungarian',
+      },
+      {
+        '@type': 'Language',
+        name: 'English',
+      },
+      {
+        '@type': 'Language',
+        name: 'Romanian',
+      },
+      {
+        '@type': 'Language',
+        name: 'German',
+      },
+      {
+        '@type': 'Language',
+        name: 'French',
+      },
+    ],
+    hasOccupation: {
+      '@type': 'Occupation',
+      name: 'Creative Developer',
+      occupationLocation: {
+        '@type': 'Organization',
+        name: 'BOLD. Branding Studio',
+        url: 'https://www.wearebold.ro/',
+      },
+      skills: [
+        'Webflow',
+        'HTML',
+        'CSS',
+        'Javascript',
+        'Figma',
+        'Photoshop',
+        'Illustrator',
+        'InDesign',
+        'Lightroom',
+      ],
+    },
+    alumniOf: [
+      {
+        '@type': 'EducationalOrganization',
+        name: 'Design Studies',
+      },
+      {
+        '@type': 'EducationalOrganization',
+        name: 'Computer Science Studies',
+      },
+    ],
+    hasCredential: [
+      {
+        '@type': 'EducationalOccupationalCredential',
+        name: 'Webflow Expert Certificate',
+        url: 'https://katakovacs.com/KovacsKata_WebflowExpertCertificate.pdf',
+      },
+      {
+        '@type': 'EducationalOccupationalCredential',
+        name: 'Goethe Zertifikat B2',
+        url: 'https://katakovacs.com/KataKovacs_Goethe-ZertifikatB2.pdf',
+      },
+    ],
+  },
+};
+---
+
+<SiteLayout
+  title="Kata Kovács | about"
+  description="Kata Kovács - Webflow developer and UX/UI designer based in Zürich, blending engineering and design across branding, web, and digital products."
+  {schema}
+>
+  <section class="page-section mt-header max-tablet:mt-15">
+    <div class="editorial-grid border-b border-ink pb-8 tablet:pb-12 mb-12 tablet:mb-20 max-tablet:pb-8 max-tablet:mb-12">
+      <MotionImage
+        src="/images/about.gif"
+        sizes="(min-width: 1920px) 32vw, (min-width: 992px) 50vw, (min-width: 768px) 100vw, (min-width: 480px) 50vw, calc(66.667vw - 20px)"
+        alt="portrait of Kata Kovács"
+        fetchpriority="high"
+        class="self-end border border-ink max-compact:w-2/3 compact:max-tablet:w-1/2"
+      />
+      <div>
+        <div class="mb-6 tablet:mb-8">
+          <h1 class="mt-5 mb-0 text-5xl/[.8] font-bold compact:text-section compact:leading-[.8]">
+            I'm Kata,
+          </h1>
+        </div>
+        <p>
+          Half engineer, half designer. This mix is where solutions come from
+          that work well and look good too. I look for simplicity, for things
+          that actually connect, because real change starts with real
+          experience. My favorite projects are the ones that solve something
+          that matters, not just something that looks nice.
+          <br />
+          <br />
+          Outside of work, I trade the screen for the outdoors – swimming,
+          hiking, analog camera slung over my shoulder, chasing inspiration in
+          nature and new cultures. No delete button out there, which I think is
+          part of the appeal.
+          <br />
+          <br />
+          Back home, I get lost in baking: measuring, mixing, waiting for
+          something to rise. Something about starting with a few simple
+          ingredients and ending with a treat feels like the best kind of
+          problem-solving
+        </p>
+      </div>
+    </div>
+    <div class="editorial-grid border-b border-ink pb-8 tablet:pb-12 mb-12 tablet:mb-20">
+      <h2 class="mt-0">experience</h2>
+      <div class="compact:w-2/3">
+        <div class="mb-6.25">
+          <a
+            href="https://www.wearebold.ro/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mb-2.5 flex items-center no-underline hover:underline"
+          >
+            <h3 class="editorial-heading mb-0">
+              Freelancer / Senior UX/UI designer, Webflow developer
+              <br />
+            </h3>
+          </a>
+          <a
+            href="https://www.procivis.ch/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mb-2.5 flex items-center no-underline hover:underline"
+          >
+            <p>
+              Client: <strong>Procivis AG</strong>
+            </p>
+            <img
+              src="/images/arrow-link-salmon.svg"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              class="ml-2.5 w-5 shrink-0 mb-0"
+            />
+          </a>
+          <p class="mt-2.5 text-olive-muted">03/2026 - today</p>
+          <ul class="mt-2.5 pl-4">
+            <li>
+              Conducted a UX audit of the existing website, identifying
+              usability weaknesses and delivering a structured optimisation
+              roadmap with prioritised recommendations.
+            </li>
+            <li>
+              Designed and developed landing pages in Webflow with precise
+              adherence to brand guidelines, producing an approved, responsive
+              result in the first iteration.
+            </li>
+            <li>
+              Ongoing implementation of design and performance optimisations
+              based on audit findings to improve site quality and user
+              experience.
+            </li>
+          </ul>
+        </div>
+        <div class="mb-6.25">
+          <a
+            href="https://www.wearebold.ro/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mb-2.5 flex items-center no-underline hover:underline"
+          >
+            <h3 class="editorial-heading mb-0">
+              Webflow developer, digital designer
+              <br />
+            </h3>
+          </a>
+          <a
+            href="https://www.wearebold.ro/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mb-2.5 flex items-center no-underline hover:underline"
+          >
+            <p>
+              <strong>BOLD. Branding Studio</strong>
+            </p>
+            <img
+              src="/images/arrow-link-salmon.svg"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              class="ml-2.5 w-5 shrink-0 mb-0"
+            />
+          </a>
+          <p class="mt-2.5 text-olive-muted">03/2019 - 07/2026</p>
+          <ul class="mt-2.5 pl-4">
+            <li>
+              Led discovery workshops and co-creation sessions with client
+              stakeholders to define information architecture and user flows,
+              delivering projects on time and within scope.
+            </li>
+            <li>
+              Created wireframes, prototypes, and high-fidelity UI designs in
+              Figma across the full design cycle, from user research brief
+              through to developer handoff.
+            </li>
+            <li>
+              Built and maintained scalable design systems and structured CMS
+              architectures for visual consistency and efficient long-term
+              content management.
+            </li>
+            <li>
+              Developed 50+ multilingual, responsive Webflow websites and
+              Shopify e-commerce shops with a focus on SEO, accessibility
+              (WCAG), and conversion rate optimisation.
+            </li>
+            <li>
+              Integrated third-party tools (Google Analytics, Zapier, Mailchimp)
+              to support data-informed decisions for clients and extend workflow
+              automation.
+            </li>
+            <li>
+              Implemented micro-interactions and animations to enhance
+              interaction design and overall user experience.
+            </li>
+            <li>
+              Designed brand identities, print collateral, and social-media and
+              marketing assets aligned to client brand guidelines.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="editorial-grid border-b border-ink pb-8 tablet:pb-12 mb-12 tablet:mb-20">
+      <h2 class="mt-0">expertise</h2>
+      <div class="mb-6.25">
+        <div class="flex max-compact:flex-col">
+          <p>Webflow</p>
+          <a
+            href="/KovacsKata_WebflowExpertCertificate.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-1 no-underline hover:underline"
+          >
+            <p>(Webflow Expert Certificate</p>
+            <img
+              src="/images/arrow-link-salmon.svg"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              class="ml-2.5 w-5 shrink-0 ml-0 w-2.5"
+            />
+            <p>)</p>
+          </a>
+        </div>
+        <p>HTML, CSS, Javascript</p>
+        <p>Figma</p>
+        <p>Photoshop, Illustrator, InDesign, Lightroom</p>
+      </div>
+    </div>
+    <div class="editorial-grid border-b border-ink pb-8 tablet:pb-12 mb-12 tablet:mb-20">
+      <h2 class="mt-0">studies</h2>
+      <div class="compact:w-2/3">
+        <div class="mb-6.25">
+          <h3 class="editorial-heading">UX/UI Design</h3>
+          <p class="mt-2.5 text-olive-muted">03/2026 - present</p>
+          <p>CAS UX/UI Design, Zürich University of the Arts, Switzerland</p>
+          <ul class="mt-2.5 pl-4">
+            <li>
+              Designed a UI project from scratch showcasing the fountains of
+              Zürich: created the design system, wireframes and UI design, and
+              delivered a functional prototype.
+            </li>
+            <li>
+              Designed a mobile weather app and delivered a functional
+              prototype.
+            </li>
+            <li>
+              Conducted user interviews (5 participants) for the
+              Riffraff/Houdini cinema website and redesigned its webshop based
+              on the findings.
+            </li>
+          </ul>
+        </div>
+        <div class="mb-6.25">
+          <h3 class="editorial-heading">Design</h3>
+          <p class="mt-2.5 text-olive-muted">10/2018 - 07/2021</p>
+          <p>
+            BA, University of Arts and Design in Cluj-Napoca, Romania
+            <br />
+            Thesis: Visual identity for Miercurea Ciuc
+          </p>
+        </div>
+        <div>
+          <h3 class="editorial-heading">Computer Science</h3>
+          <p class="mt-2.5 text-olive-muted">10/2013 - 07/2017</p>
+          <p>
+            BSc, Technical University of Cluj-Napoca, Romania
+            <br />
+            Thesis: Painting classification in Art Movements based on Image
+            Features
+          </p>
+          <p class="mt-2.5 text-olive-muted">10/2015 - 02/2016</p>
+          <p>
+            Cracow University of Technology, Poland
+            <br />
+            Erasmus internship
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="editorial-grid border-b border-ink pb-8 tablet:pb-12 mb-12 tablet:mb-20">
+      <h2 class="mt-0">language</h2>
+      <div class="mb-6.25">
+        <p>
+          professional working <strong>English </strong>(C1)<strong> </strong>
+        </p>
+        <div class="flex max-compact:flex-col">
+          <p>
+            intermediate <strong>German </strong>(B2)
+          </p>
+          <a
+            href="/KataKovacs_Goethe-ZertifikatB2.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-1 no-underline hover:underline"
+          >
+            <p>(Goethe Zertifikat B2</p>
+            <img
+              src="/images/arrow-link-salmon.svg"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              class="ml-2.5 w-5 shrink-0 ml-0 w-2.5"
+            />
+            <p>)</p>
+          </a>
+        </div>
+        <p>
+          professional working <strong>Romanian</strong> (C1)
+        </p>
+        <p>
+          elementary <strong>French </strong>(A2)
+        </p>
+        <p>
+          native <strong>Hungarian</strong>
+        </p>
+      </div>
+    </div>
+  </section>
+  <PersonalProjects />
+</SiteLayout>

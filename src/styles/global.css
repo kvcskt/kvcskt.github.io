@@ -1,0 +1,162 @@
+@import "tailwindcss" source(none);
+@source "../";
+
+@theme {
+  --color-paper: #fff;
+  --color-ink: #222;
+  --color-olive: #363807;
+  --color-olive-muted: #5e5d25;
+  --color-cream: #fff6f1;
+  --color-peach: #fdece3;
+  --color-rule: #ccc;
+  --color-muted: #666;
+  --font-sans: "Monument", Arial, sans-serif;
+  --font-display: "Monument Condensed", "Arial Narrow", sans-serif;
+  --text-display: 10rem;
+  --text-display--line-height: 1;
+  --text-project: 8rem;
+  --text-project--line-height: 1;
+  --text-section: 4rem;
+  --text-section--line-height: 1;
+  --text-subhead: 2rem;
+  --text-subhead--line-height: 1.2;
+  --spacing-gutter: 1.25rem;
+  --spacing-header: 4.125rem;
+  --spacing-editorial-gap: 2.5rem;
+  --breakpoint-compact: 30rem;
+  --breakpoint-tablet: 48rem;
+  --breakpoint-desktop: 62rem;
+  --breakpoint-wide: 90rem;
+  --breakpoint-canvas: 120rem;
+}
+
+@font-face {
+  font-family: Monument;
+  src: url("/fonts/PPMonumentNormal-Light.otf") format("opentype");
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Monument;
+  src: url("/fonts/PPMonumentNormal-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Monument;
+  src: url("/fonts/PPMonumentNormal-Black.otf") format("opentype");
+  font-weight: 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Monument Condensed";
+  src: url("/fonts/PPMonumentCondensed-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Public Sans";
+  src: url("/fonts/PublicSans-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Vollkorn;
+  src: url("/fonts/Vollkorn-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-sm/5 font-light text-ink;
+  }
+
+  h1 {
+    @apply mb-2.5 font-display text-section font-normal compact:text-8xl tablet:text-9xl wide:text-display;
+  }
+
+  h2 {
+    @apply mt-5 mb-2.5 font-display text-5xl/none font-bold compact:text-section;
+  }
+
+  h3 {
+    @apply mb-2.5 font-display text-2xl/[1.875rem] font-bold compact:text-[1.8rem] tablet:text-[2rem];
+  }
+
+  h4 {
+    @apply mt-2.5 text-2xl/6 font-bold;
+  }
+
+  p {
+    @apply text-base/[1.3] wide:text-lg/[1.3];
+  }
+
+  a {
+    @apply text-olive underline underline-offset-2 hover:text-ink;
+  }
+
+  ul:not([role="list"]) {
+    @apply list-disc;
+  }
+
+  li {
+    @apply text-base;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    @apply bg-peach text-ink;
+  }
+}
+
+@utility page-section {
+  @apply px-3.75 py-[15%] compact:px-gutter compact:py-[10%] canvas:px-[17%];
+}
+
+@utility editorial-grid {
+  @apply flex flex-col items-stretch gap-editorial-gap desktop:grid desktop:grid-cols-2 desktop:items-start;
+}
+
+@utility editorial-heading {
+  @apply mt-0 font-display text-[1.6rem]/[1.2] font-normal compact:text-subhead;
+}
+
+@utility section-label {
+  @apply mt-0 max-compact:text-[2.2rem];
+}
+
+@utility hairline {
+  @apply h-px w-full shrink-0 bg-ink;
+}
+
+@utility project-button {
+  @apply inline-block border border-ink px-3.75 py-1.25 font-bold text-ink no-underline transition-colors hover:bg-ink hover:text-paper compact:py-2.5 wide:text-base motion-reduce:transition-none;
+}
+
+@utility image-frame {
+  @apply break-inside-avoid overflow-hidden border border-ink bg-peach;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-intro] {
+    animation: enter 420ms ease-out both;
+  }
+
+  @keyframes enter {
+    from { opacity: 0.7; transform: translateY(0.75rem); }
+  }
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}

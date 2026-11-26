@@ -1,0 +1,96 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+import MotionImage from '../../components/MotionImage.astro';
+---
+
+<ProjectLayout
+  title="Kata Kovács | pikura"
+  description="Visual identity for a local fashion design brand"
+  image="/images/bold_Deli_acc_CS_context.gif"
+>
+  <Fragment slot="title">pikura</Fragment>
+  <div>
+    <div class="mt-4 w-full mb-8 tablet:mb-16 max-tablet:mb-8">
+      <MotionImage
+        src="/images/bold_Deli_acc_CS_context.gif"
+        alt="Kata Kovács | pikura cover"
+        fetchpriority="high"
+        class="mt-4 w-full h-auto"
+      />
+    </div>
+    <div class="editorial-grid border-b border-ink pb-8 tablet:pb-12 desktop:col-start-2">
+      <div class="min-w-0">
+        <div class="mb-6 tablet:mb-8">
+          <p>
+            The biggest challenge was to create the identity of the first design
+            week without trying to make any statements about what (we think)
+            Transylvanian design means. Based on the central theme of the event,
+            we created a design that visually reflects the ambitions of
+            Transylvanian Design Week. Visually, we were inspired by the idea of
+            collecting design ‘thought fragments’ starting from the announcement
+            of the TWD competition until the opening of its main event. <br />
+            The website and social media platforms are also based on this: both
+            are initially a blank sheet, inviting you to add your perspective.
+            Transylvanian Design Week will be what Transylvanian designers put
+            together.
+          </p>
+        </div>
+        <div class="mb-6 tablet:mb-8">
+          <p class="font-bold">Client</p>
+          <p>Delikates Accessories</p>
+        </div>
+        <div class="mb-6 tablet:mb-8">
+          <p class="font-bold">Role</p>
+          <p>branding, visual identity, label design</p>
+        </div>
+        <div class="mb-6 tablet:mb-8">
+          <p class="font-bold">Date</p>
+          <p>2024</p>
+        </div>
+        <a
+          href="https://transylvaniandesignweek.ro/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="project-button"
+        >
+          visit website
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="mt-20">
+    <div class="space-y-0 [&amp;_figcaption]:text-center">
+      <figure class="mx-auto table w-full text-center" style="max-width:4000px">
+        <div>
+          <ResponsiveImage
+            src="/images/moonbag_1_k.jpg"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </figure>
+      <figure class="mx-auto table w-full text-center" style="max-width:3825px">
+        <div>
+          <ResponsiveImage
+            src="/images/bogar_1_k.jpg"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </figure>
+      <figure class="mx-auto table w-full text-center" style="max-width:3648px">
+        <div>
+          <ResponsiveImage
+            src="/images/fitnessz_2_k.jpg"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </figure>
+    </div>
+  </div>
+</ProjectLayout>

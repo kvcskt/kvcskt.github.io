@@ -1,0 +1,299 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+---
+
+<ProjectLayout
+  title="Riffraff/Houdini: UX Testing &amp; Optimization"
+  image="/images/KataKovacs_Riffraff_original.jpg"
+>
+  <Fragment slot="title">Cinema Riffraff-Houdini</Fragment>
+  <div>
+    <div class="mt-4 w-full mb-8 tablet:mb-16 max-tablet:mb-8">
+      <ResponsiveImage
+        src="/images/KataKovacs_Riffraff_original.jpg"
+        alt="Original hero of the website of Cinema Riffraff/Houdini"
+        fetchpriority="high"
+        class="w-full h-auto"
+      />
+    </div>
+    <div class="editorial-grid desktop:col-start-2">
+      <div>
+        <h2 class="section-label">the context</h2>
+      </div>
+      <div class="min-w-0">
+        <div class="mb-6 tablet:mb-8">
+          <section class="mb-8">
+            <h3>the client</h3>
+            <p class="mb-6 tablet:mb-8">
+              Riffraff/Houdini is an art cinema in Zurich. Its website combines
+              the film programme and online ticketing with events, a cinema card
+              (Kinokarte), a webshop and a link to streaming on cinu.ch. The
+              audience is mainly film lovers from Zurich and the surrounding
+              area who appreciate arthouse films and a good cinema.
+            </p>
+            <a
+              href="https://www.riffraff-houdini.ch/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-button"
+            >
+              visit website
+            </a>
+          </section>
+          <section class="mb-8">
+            <h3>the goal</h3>
+            <p>
+              As a UX project in the CAS UX/UI at ZHdK, we tested the
+              Riffraff/Houdini website with real users to find out where its key
+              flows cause trouble, and turned the findings into concrete design
+              proposals.
+              <br />
+              We tested four flows: registering and buying tickets (the main
+              flow), finding a film for inspiration, buying a Kinokarte in the
+              webshop, and booking tickets for a children’s group. We looked
+              especially at navigation, the filter function, how visible the
+              Kinokarte is, and how understandable group booking and seat
+              selection are.
+            </p>
+          </section>
+          <section class="mb-8">
+            <h3>my role</h3>
+            <p>
+              As UX/UI designer, I worked in a team of three with Aurore Bonjour
+              and Brigitte Lampert over two months: one month of conducting
+              interviews, one month of drawing conclusions and redesigning.
+              Within the team I worked on the webshop structure.
+              <br />
+              <br />
+              <strong>
+                • user testing and interview analysis (as a team)
+                <br />• wireframing
+                <br />• UI design (in some cases)
+                <br />• webshop redesign: product order, product thumbnails and
+                cart
+              </strong>
+            </p>
+            <p>
+              <br />
+              <strong>Tools:</strong> Microsoft Teams (interviews and
+              transcription), Claude (summaries), FigJam (preparation), Figma
+              (UI design)
+              <br />
+              <strong>Deliverables:</strong> updated wireframes, and UI designs
+              in some cases
+            </p>
+          </section>
+        </div>
+      </div>
+      <div>
+        <h2 class="section-label">the approach</h2>
+      </div>
+      <div class="min-w-0">
+        <div>
+          <div class="mb-6 tablet:mb-8">
+            <h3>target audience</h3>
+            <p>
+              Film lovers from Zurich and the surrounding area who appreciate
+              arthouse films and a good cinema.
+              <br />
+              Secondary: families, groups and companies who want to rent rooms
+              or host events.
+              <br />
+              We tested with five people aged 25 to 60. They came from different
+              backgrounds: student, architect, vet and teacher.
+            </p>
+          </div>
+        </div>
+        <div class="mb-6 tablet:mb-8">
+          <section class="mb-8">
+            <h3>the problem</h3>
+            <p class="mb-4">
+              We chose four scenarios because they cover the website’s central
+              functions: the main flow is relevant for most age groups, finding
+              a film shows how intuitively users discover films, the Kinokarte
+              is an add-on that could bind customers but isn’t prominent enough,
+              and group booking speaks to a specific audience.
+              <br />
+              <br />
+              <strong>Registration and ticket purchase:</strong>
+              <br />
+              Registration and login felt laborious and unclear, and
+              participants looked for a guest login. Entering a birth date and
+              password was cumbersome, some mandatory fields seemed unnecessary,
+              and after logging in again the originally chosen seats were
+              blocked.
+              <br />
+              <br />
+              <strong>Finding a film</strong>
+              <br />
+              The inspiration approach, the genres and the language of the
+              descriptions worked well. The filters were clearly structured but
+              not complete. The difference between “Veranstaltungen” and
+              “Events” was unclear, and streaming and cinema were presented
+              equally, so it was unclear where a film was available.
+              <br />
+              <br />
+              <strong>Buying a Kinokarte:</strong>
+              <br />
+              Buying a Kinokarte: The terms Gutschein, Kinogutschein and
+              Kinokarte were confusing, and so was “digital vs. analog”. The
+              card was hard to find and the shop’s product order wasn’t
+              understandable, with less relevant products shown first. The cart
+              and checkout were hard to find, there was no feedback after
+              actions, and the choice of credit amounts was limited.
+              Participants said it themselves:
+              <br />
+              “I’m not sure exactly how I get to the payment process.” (“Weiss
+              ich jetzt nicht genau, wie ich zum Bezahlungsprozess kommen
+              kann.”)
+              <br />
+              “I’d still need something here so I can add it to the cart, or an
+              OK or something like that.” (“Ich würde hier noch ein irgendetwas
+              brauchen, damit ich zum Warenkorb hinfügen oder ein OK oder so
+              etwas.”)
+              <br />
+              “A small button saying ‘buy’ would be good too.” (“Also noch ein
+              ein kleines Button mit kaufen wäre gut.”)
+              <br />
+              “But how you’d give the cinema card as a gift, I still can’t see
+              that.” (“Aber wie man die Kinokarte dann verschenkt, das seh ich
+              da immer noch nicht.”)
+              <br />
+              <br />
+              <br />
+              <strong>
+                Booking for a children’s group (7 children, 1 adult):
+              </strong>
+              <br />
+              There was little orientation in the booking process and no
+              confirmation steps. Seat selection and seat allocation were
+              inflexible and blocked seats were unclear. The process was
+              repetitive, the terms and conditions had to be confirmed several
+              times, and the effort for group bookings was high.
+            </p>
+          </section>
+        </div>
+      </div>
+      <div class="desktop:col-span-2">
+        <h4 class="section-label mb-4">FigJam board</h4>
+        <ResponsiveImage
+          src="/images/KataKovacs_Riffraff_Figjam-board.webp"
+          sizes="100vw"
+          alt="FigJam board of the Riffraff/Houdini UX process"
+          loading="lazy"
+          decoding="async"
+          class="w-full h-auto"
+        />
+        <div class="hairline" aria-hidden="true"></div>
+      </div>
+      <div>
+        <h2 class="section-label">the process</h2>
+      </div>
+      <div class="min-w-0">
+        <div class="mb-6 tablet:mb-8">
+          <div class="mb-8">
+            <p class="mb-4">
+              In the first month we ran the user tests as think-aloud
+              interviews, where participants say out loud what they are thinking
+              while using the site. We prepared them in FigJam, ran and
+              transcribed them with Microsoft Teams, and used Claude to
+              summarise them. In the second month we grouped the findings by
+              flow and turned them into design proposals for three areas:
+              navigation, the ticket booking process and the webshop structure.
+              We split these among the team, and I worked on the webshop. We
+              restructured the navigation on a sticky-note wall and built the
+              redesigns as Figma prototypes. We didn’t have time to address
+              every pain point, so we concentrated on the proposals above.
+            </p>
+            <br />
+            <br />
+            <ResponsiveImage
+              src="/images/KataKovacs_Riffraff_nav.webp"
+              sizes="(max-width: 479px) 47vw, (max-width: 767px) 62.4765625px, (max-width: 991px) 22vw, (max-width: 1279px) 23vw, (max-width: 1919px) 24vw, 16vw"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              class="mb-6 tablet:mb-8"
+            />
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2 class="section-label">the outcome</h2>
+      </div>
+      <div class="min-w-0">
+        <div class="mb-6 tablet:mb-8">
+          <div class="mb-8">
+            <p>
+              Navigation and footer. Before, two separate navigations with
+              duplicate links and no hierarchy made it unclear which menu was
+              for which content. Now less important links sit in dropdown menus,
+              the newsletter has moved to the footer, and streaming on cinu.ch
+              is a stronger call-to-action area. UI was designed by me.
+              <br />
+              <br />
+              <ResponsiveImage
+                src="/images/KataKovacs_Riffraff_home.jpg"
+                sizes="(max-width: 479px) 47vw, (max-width: 767px) 62.4765625px, (max-width: 991px) 22vw, (max-width: 1279px) 23vw, (max-width: 1919px) 24vw, 16vw"
+                alt="Redesigned navigation of the website of Cinema Riffraff/Houdini"
+                loading="lazy"
+                decoding="async"
+                class="mb-6 tablet:mb-8"
+              />
+              <ResponsiveImage
+                src="/images/KataKovacs_Riffraff_footer.jpg"
+                sizes="(max-width: 479px) 47vw, (max-width: 767px) 62.4765625px, (max-width: 991px) 22vw, (max-width: 1279px) 23vw, (max-width: 1919px) 24vw, 16vw"
+                alt="Redesigned Footer of the website of Cinema Riffraff/Houdini"
+                loading="lazy"
+                decoding="async"
+                class="mb-6 tablet:mb-8"
+              />
+              <br />
+              <br />
+              Webshop and Kinokarte (my part). Before, the user had to add the
+              quantity for each item, but there were no Add to cart buttons, the
+              items were added automatically. Because the cart was visible only
+              at the top of the page, the user didn't receive any feedback on
+              their actions. Now there is an “In den Warenkorb” button, and a
+              slide-in cart appears once an item is added.
+              <br />
+              <br />
+              <ResponsiveImage
+                src="/images/KataKovacs_Riffraff_webshop.jpg"
+                sizes="(max-width: 479px) 47vw, (max-width: 767px) 62.4765625px, (max-width: 991px) 22vw, (max-width: 1279px) 23vw, (max-width: 1919px) 24vw, 16vw"
+                alt="Redesigned webshop of the Cinema Riffraff/Houdini"
+                loading="lazy"
+                decoding="async"
+                class="mb-6 tablet:mb-8"
+              />
+              <br />
+              <br />
+              Ticket purchase and seat selection. Before, buying without a login
+              was complicated, there was no price overview, seats couldn’t be
+              chosen individually, and discounts had to be confirmed every time.
+              Now login is optional and comes only at the end, with no
+              complicated form. Price categories show on hover and seats can be
+              chosen freely.
+              <br />
+              <br />
+              The redesigns haven’t been tested with users yet, so they are
+              proposals rather than proven improvements.
+            </p>
+            <br />
+            <br />
+            <a
+              href="https://www.figma.com/proto/N4tivDZ1kuLW8oNdUDBE59/UX-Projekt---Kino-RiffRaff-Houdini?node-id=213-2394&amp;t=YLnVF9B4E8fuFCcK-1"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-button"
+            >
+              Webshop prototype
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hairline" aria-hidden="true"></div>
+</ProjectLayout>

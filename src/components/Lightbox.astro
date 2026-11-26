@@ -1,0 +1,197 @@
+<dialog
+  id="image-viewer"
+  aria-label="Image viewer"
+  class="fixed inset-0 m-0 size-full max-h-none max-w-none bg-ink/95 text-paper"
+>
+  <div class="grid h-full grid-rows-[auto_minmax(0,1fr)_auto] gap-2 px-3 py-2 compact:px-gutter">
+    <header class="flex items-center justify-between">
+      <p data-image-count aria-live="polite" class="text-sm"></p>
+      <form method="dialog">
+        <button
+          autofocus
+          class="grid size-11 cursor-pointer place-items-center"
+          aria-label="Close image viewer"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="m5 5 14 14M19 5 5 19"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+          </svg>
+        </button>
+      </form>
+    </header>
+    <div
+      data-image-stage
+      class="grid min-h-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-1"
+    >
+      <button
+        type="button"
+        data-prev
+        class="grid size-11 cursor-pointer place-items-center disabled:invisible"
+        aria-label="Previous image"
+      >
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="2" />
+        </svg>
+      </button>
+      <div data-image-slot class="grid h-full min-h-0 place-items-center"></div>
+      <button
+        type="button"
+        data-next
+        class="grid size-11 cursor-pointer place-items-center disabled:invisible"
+        aria-label="Next image"
+      >
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="2" />
+        </svg>
+      </button>
+    </div>
+    <nav
+      data-thumbs
+      aria-label="Gallery thumbnails"
+      class="flex gap-2 overflow-x-auto px-1 py-2"
+    ></nav>
+  </div>
+</dialog>
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('#image-viewer')!;
+  const image = document.createElement('img');
+  image.className = 'max-h-full max-w-full object-contain';
+  const imageSlot = viewer.querySelector('[data-image-slot]')!;
+  imageSlot.append(image);
+  image.addEventListener('load', () => {
+    image.hidden = false;
+  });
+  image.addEventListener('error', () => {
+    image.hidden = false;
+    image.alt = 'This image could not be loaded.';
+  });
+  const count = viewer.querySelector('[data-image-count]')!;
+  const thumbs = viewer.querySelector<HTMLElement>('[data-thumbs]')!;
+  const prev = viewer.querySelector<HTMLButtonElement>('[data-prev]')!;
+  const next = viewer.querySelector<HTMLButtonElement>('[data-next]')!;
+  const links = [
+    ...document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]'),
+  ];
+  let group: HTMLAnchorElement[] = [];
+  let current = 0;
+  let opener: HTMLAnchorElement;
+
+  function show(index: number) {
+    if (index < 0 || index >= group.length) return;
+    current = index;
+    if (image.src !== group[index].href) {
+      image.hidden = true;
+      image.alt = group[index].querySelector('img')?.alt ?? '';
+      image.src = group[index].href;
+    }
+    count.textContent = `${index + 1} / ${group.length}`;
+    prev.disabled = index === 0;
+    next.disabled = index === group.length - 1;
+    for (const [i, thumb] of [...thumbs.children].entries()) {
+      thumb.setAttribute('aria-pressed', String(i === index));
+    }
+    thumbs.children[index]?.scrollIntoView({
+      block: 'nearest',
+      inline: 'nearest',
+    });
+  }
+
+  for (const link of links) {
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+        return;
+      event.preventDefault();
+      opener = link;
+      group = links.filter(
+        (item) => item.dataset.lightbox === link.dataset.lightbox,
+      );
+      thumbs.replaceChildren(
+        ...group.map((item, i) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className =
+            'size-14 shrink-0 cursor-pointer opacity-65 hover:opacity-100 aria-pressed:opacity-100 aria-pressed:ring-2 aria-pressed:ring-paper';
+          button.setAttribute('aria-label', `View image ${i + 1}`);
+          const thumb = document.createElement('img');
+          const preview = item.querySelector('img');
+          const smallest = preview?.srcset
+            .split(',')[0]
+            ?.trim()
+            .split(/\s+/)[0];
+          thumb.src = smallest || preview?.src || item.href;
+          thumb.alt = '';
+          thumb.loading = 'lazy';
+          thumb.className = 'size-full object-cover';
+          button.append(thumb);
+          button.addEventListener('click', () => show(i));
+          return button;
+        }),
+      );
+      viewer.showModal();
+      show(group.indexOf(link));
+    });
+  }
+
+  prev.addEventListener('click', () => show(current - 1));
+  next.addEventListener('click', () => show(current + 1));
+  viewer.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    show(current + (event.key === 'ArrowLeft' ? -1 : 1));
+  });
+  viewer
+    .querySelector('[data-image-stage]')
+    ?.addEventListener('click', (event) => {
+      if (event.target === event.currentTarget || event.target === imageSlot)
+        viewer.close();
+    });
+  let touchStart: Touch | undefined;
+  image.addEventListener(
+    'touchstart',
+    (event) => {
+      touchStart = event.touches.length === 1 ? event.touches[0] : undefined;
+    },
+    { passive: true },
+  );
+  image.addEventListener(
+    'touchend',
+    (event) => {
+      const end = event.changedTouches[0];
+      if (touchStart && end) {
+        const x = end.clientX - touchStart.clientX;
+        const y = end.clientY - touchStart.clientY;
+        if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y))
+          show(current + (x < 0 ? 1 : -1));
+      }
+      touchStart = undefined;
+    },
+    { passive: true },
+  );
+  viewer.addEventListener('close', () => {
+    image.hidden = true;
+    image.removeAttribute('src');
+    opener?.focus({ preventScroll: true });
+  });
+</script>

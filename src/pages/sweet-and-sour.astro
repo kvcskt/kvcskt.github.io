@@ -1,0 +1,72 @@
+---
+import ProjectLayout from '../layouts/ProjectLayout.astro';
+import LightboxImage from '../components/LightboxImage.astro';
+import Lightbox from '../components/Lightbox.astro';
+---
+
+<ProjectLayout
+  title="sweet and sour"
+  description="Personalized wedding stationery created by Kata Kovács."
+  email="kovacskata0331@gmail.com"
+>
+  <Fragment slot="title">sweet and sour</Fragment>
+  <div class="pt-4 tablet:pt-12">
+    <div class="editorial-grid">
+      <div class="min-w-0 desktop:col-start-2">
+        <div class="mb-6 tablet:mb-8">
+          <p>
+            A good friend of mine was getting married and he asked me to design
+            the wedding stationery. They wanted something elegant and simple,
+            that's why they chose the eucalypt as the main motive.
+            <br />
+            <br />
+            First I painted some eucalypts with watercolour and created the key
+            visual. Then based on this, I designed the invitation, table
+            numbers, sitting plan, the menu and event timeline, to which custom
+            illustrations were added.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mt-20">
+    <LightboxImage
+      src="/images/TAK06450.jpg"
+      alt="Sweet and sour 1"
+      group="sweet and sour"
+    />
+    <div class="mb-5 flex gap-2.5 compact:gap-5">
+      <LightboxImage
+        src="/images/TAK06389.jpg"
+        alt="Sweet and sour 2"
+        group="sweet and sour"
+        pair
+      />
+      <LightboxImage
+        src="/images/TimiVali_wedding_0797.jpeg"
+        alt="Sweet and sour 3"
+        group="sweet and sour"
+        pair
+      />
+    </div>
+    <LightboxImage
+      src="/images/TimiVali_wedding_0746.jpg"
+      alt="Sweet and sour 4"
+      group="sweet and sour"
+    />
+  </div>
+  <a
+    href="/work"
+    class="mb-7.5 flex items-center gap-2.5 text-ink no-underline hover:underline tablet:absolute tablet:top-25 tablet:left-gutter"
+  >
+    <img
+      src="/images/Group-3_1.svg"
+      alt=""
+      loading="lazy"
+      decoding="async"
+      class="ml-2.5 w-5 shrink-0 ml-0"
+    />
+    <div class="font-normal">back</div>
+  </a>
+  <Lightbox />
+</ProjectLayout>

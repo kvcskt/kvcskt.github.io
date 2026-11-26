@@ -1,0 +1,32 @@
+---
+import ResponsiveImage from './ResponsiveImage.astro';
+import type { Photo } from '../data/photos';
+
+interface Props extends Photo {
+  group: string;
+  pair?: boolean;
+  sizes?: string;
+  widths?: number[];
+}
+
+const {
+  src,
+  alt,
+  group,
+  pair = false,
+  sizes = pair ? '(min-width: 1920px) 33vw, 50vw' : undefined,
+  widths = pair ? [256, 400, 640, 960, 1280] : undefined,
+} = Astro.props;
+---
+
+<a
+  href={src}
+  data-lightbox={group}
+  class:list={[
+    'image-frame block',
+    pair ? 'min-w-0 flex-1' : 'mb-2.5 compact:mb-5',
+  ]}
+  aria-label={`View full-size image: ${alt}`}
+>
+  <ResponsiveImage {src} {sizes} {widths} {alt} class="w-full" />
+</a>

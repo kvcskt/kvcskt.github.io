@@ -1,0 +1,16 @@
+---
+import ResponsiveImage from './ResponsiveImage.astro';
+import type { ComponentProps } from 'astro/types';
+
+type Props = ComponentProps<typeof ResponsiveImage>;
+
+const { src, class: className, ...attrs } = Astro.props;
+---
+
+<picture class:list={['block', className]}>
+  <source
+    media="(prefers-reduced-motion: reduce)"
+    srcset={src.replace(/\.gif$/, '-still.webp')}
+  />
+  <ResponsiveImage {src} {...attrs} class="h-auto w-full" />
+</picture>

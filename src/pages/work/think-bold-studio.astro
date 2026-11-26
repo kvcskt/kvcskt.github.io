@@ -1,0 +1,184 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+---
+
+<ProjectLayout
+  title="Kata Kovács | Think Bold Studio"
+  image="/images/think-bold_site.avif"
+>
+  <Fragment slot="title">Think Bold Studio</Fragment>
+  <div>
+    <div class="mt-4 w-full mb-8 tablet:mb-16 max-tablet:mb-8">
+      <ResponsiveImage
+        src="/images/ThinkBoldStudio_OpenGraphImage.jpg"
+        alt="Kata Kovács | Think Bold Studio cover"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="editorial-grid">
+      <div>
+        <h2 class="section-label">the context</h2>
+      </div>
+      <div class="min-w-0">
+        <div class="mb-6 tablet:mb-8">
+          <section class="mb-8">
+            <h3>the client</h3>
+            <p class="mb-4">
+              Think Bold Studio, based in Aveiro, Portugal, is a specialist
+              design studio focused on premium packaging and brand identity —
+              particularly for wine and spirits. Founded in 2015, they emphasise
+              not only bold creative ideas but also flawless execution, offering
+              services ranging from brand strategy and naming through to
+              production support. They help independent beverage brands stand
+              out on the shelf and in the market.
+            </p>
+            <a
+              href="https://thinkboldstudio.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-button"
+            >
+              visit website
+            </a>
+          </section>
+          <section class="mb-8">
+            <h3>the goal</h3>
+            <p>
+              Think Bold outgrew their old website, so the goal was to give it a
+              refreshed, modern and clean look, with small animations that
+              reflect their professionalism.
+            </p>
+          </section>
+          <section class="mb-8">
+            <h3>my role</h3>
+            <p>
+              As UX designer and Webflow developer I was responsible for
+              designing the wireframe and implementing the website, adding small
+              animation.
+              <br />
+              <br />
+              <strong>
+                • digital wireframing
+                <br />• webdevelopment
+              </strong>
+            </p>
+          </section>
+          <section class="mb-8">
+            <h3>colleagues</h3>
+            <p>Bakos Tamás - UI design, animation</p>
+          </section>
+        </div>
+      </div>
+      <div>
+        <h2 class="section-label">the approach</h2>
+      </div>
+      <div class="min-w-0">
+        <div class="mb-6 tablet:mb-8">
+          <section class="mb-8">
+            <h3>the technical setup</h3>
+            <p class="mb-4">
+              <strong>Client First design system</strong>
+              <br />
+              <strong></strong>To organise, name and structure the CSS classes I
+              used the Client First design framework created specifically for
+              Webflow. Based on it the project is easily scalable and
+              maintainable. <br />
+              <br />
+              <strong>
+                Relume
+                <br />
+              </strong>
+              To accelerate the process we used Relume to generate the
+              wireframe.
+              <br /> uses a library of over +1000 components to <br />
+              Compatible firth the Client First design system. Through a Webflow
+              app it enables to import components, wireframes to Webflow with
+              just a few clicks. <br />
+              <br />
+              <strong>Webflow</strong>
+              <br />
+              Webflow as a no-code design and development tool known for its
+              flexibility and control over design elements. Webflow’s Designer
+              was used to build the layout and styling while ensuring responsive
+              design across devices.
+            </p>
+          </section>
+        </div>
+      </div>
+      <div>
+        <h2 class="section-label">implementation</h2>
+      </div>
+      <div class="min-w-0">
+        <div class="mb-6 tablet:mb-8">
+          <section class="mb-8">
+            <h3>the process</h3>
+            <p class="mb-6 tablet:mb-8">
+              I generated the wireframe based on the sitemap and filled it with
+              content. At this step, together with the designer, we checked
+              every component and noted if it needed some modifications during
+              the implementation phase. <br />
+              <br />
+              The idea was to create a UI design only for the landing page and
+              adapt it to the rest of the site during implementation. The
+              sections that required different layout than the imported one,
+              were implemented separately. At the end micro interaction
+              animations were added to the images.
+              <br />
+              <br />I used <strong>Finsweet Attributes</strong> to implement the
+              functionality of the filter and dynamic sliders.
+              <br />
+              <br />
+              We collaborated with the{' '}
+              <a
+                href="https://www.serps-invaders.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Serps Invaders
+              </a>{' '}
+              for a better <strong>SEO</strong> experience. <br />
+            </p>
+          </section>
+          <section class="mb-8">
+            <h3>challenges</h3>
+            <p>
+              The <strong>menu</strong> is not the usual one line navigation, it
+              is structured in three columns. The first one collects the links
+              that focus on the client, the second one collects the links that
+              focus on the studio, and the third which highlights the contact
+              option. Because of this unusual structure, the height of the
+              navigation increased. The challenge was how can we design the
+              dropdown links to preserve the ellegace and simplicity of the
+              menu. We considered a fully closed menu, and different options to
+              open the dropdowns. A few possibilities come up:
+            </p>
+            <ResponsiveImage
+              src="/images/ThinkBoldStudio_Menu2.png"
+              sizes="(max-width: 448px) 100vw, 448px"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <p>
+              The client decided to keep the listed menu on desktop. Since we
+              didn't want to use arrows, we introduced a small dot to mark the
+              expandable navigation links. The opened dropdown menus are
+              overlaping the other menu items, this way it doesn't
+            </p>
+          </section>
+          <div class="mb-8">
+            <a
+              href="https://thinkboldstudio.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-button"
+            >
+              visit website
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ProjectLayout>

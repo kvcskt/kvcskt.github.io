@@ -1,0 +1,28 @@
+---
+import archive from '../data/archive.json';
+---
+
+<ul role="list" class="grid gap-5 compact:grid-cols-2 desktop:grid-cols-4">
+  {archive.map(({ href, title, year }) => (
+    <li>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group flex h-full items-end justify-between gap-3 border-b border-ink pb-2.5 no-underline"
+      >
+        <div>
+          <h3 class="editorial-heading mb-0 group-hover:underline">{title}</h3>
+          <p class="text-muted">{year}</p>
+        </div>
+        <img
+          src="/images/Group-1.svg"
+          alt=""
+          width="20"
+          height="20"
+          class="shrink-0"
+        />
+      </a>
+    </li>
+  ))}
+</ul>

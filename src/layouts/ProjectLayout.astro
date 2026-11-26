@@ -1,0 +1,19 @@
+---
+import type { ComponentProps } from 'astro/types';
+import SiteLayout from './SiteLayout.astro';
+
+type Props = ComponentProps<typeof SiteLayout>;
+---
+
+<SiteLayout {...Astro.props}>
+  <section class="page-section relative mt-header pt-[25%] compact:pt-[15%] tablet:pt-37.5 desktop:pt-62.5">
+    <slot name="before-title" />
+    <header class="mb-4" data-intro>
+      <h1 class="text-[2.5rem]/none wrap-break-word max-compact:mb-5 compact:text-[5rem]/none tablet:text-[7rem]/none desktop:text-project">
+        <slot name="title" />
+      </h1>
+      <div class="hairline" aria-hidden="true"></div>
+    </header>
+    <slot />
+  </section>
+</SiteLayout>

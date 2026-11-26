@@ -1,0 +1,255 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+import ProjectAnimation from '../../components/ProjectAnimation.astro';
+---
+
+<ProjectLayout
+  title="Kata Kovács | Stories of Data"
+  image="/images/sod_site.jpg"
+>
+  <Fragment slot="title">Stories of Data</Fragment>
+  <div>
+    <div class="mt-4 w-full mb-8 tablet:mb-16 max-tablet:mb-8">
+      <ProjectAnimation
+        src="/documents/desktop-intro-loop_2.json"
+        label="Kata Kovács | Stories of Data animation"
+        width={2300}
+        height={1294}
+      />
+    </div>
+    <div class="editorial-grid desktop:col-start-2">
+      <div>
+        <h2 class="section-label">the context</h2>
+      </div>
+      <div class="min-w-0">
+        <div class="mb-6 tablet:mb-8">
+          <section class="mb-8">
+            <h3>the client</h3>
+            <p class="mb-6 tablet:mb-8">
+              Stories of Data specializes in transforming raw data into
+              meaningful insights and interactive visualizations for businesses,
+              focusing primarily on Power BI and custom data applications. They
+              offer tailored data services, including analytics, interactive
+              data visualizations, and fully integrated applications that embed
+              analytics directly into clients’ SaaS products, aiming to make
+              data insights accessible and actionable across all levels of an
+              organization. Their services include Power BI tenant management,
+              report building and custom visualizations.
+            </p>
+            <a
+              href="https://www.storiesofdata.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-button"
+            >
+              visit website
+            </a>
+          </section>
+          <section class="mb-8">
+            <h3>the goal</h3>
+            <p>
+              After the team finalized the brand, the goal was to showcase the
+              company’s expertise in data visualization, analytics, and Power BI
+              services.
+              <br />
+              <br />
+              The client requested a distinct design for thePortfolio section
+              that would feel separate from the main landing page, enabling
+              users to browse through case studies with ease and explore those
+              of interest in greater detail. Each case study includes three
+              levels of detail:
+              <br />
+              <strong>• Summary view: </strong>an overall view about theproject,
+              typically displayed in a full-screen, interactive Power BI embed
+              window.
+              <br />
+              <strong>• Key subjects view: </strong>A mid-level overview that
+              expands on the project details, providing more specific
+              information about the case study. <br />
+              <strong>• Detailed view: </strong>The most comprehensive level,
+              featuring in-depth descriptions, charts, and data visualizations.
+            </p>
+          </section>
+          <section class="mb-8">
+            <h3>my role</h3>
+            <p>
+              As UX designer and web developer I was responsible for designing
+              the logic of the navigation within the Portfolio and implementing
+              it.
+              <br />
+              <br />
+              <strong>
+                • digital wireframing
+                <br />• high-fidelity prototyping
+                <br />• webdevelopment
+              </strong>
+            </p>
+          </section>
+        </div>
+      </div>
+      <div>
+        <h2 class="section-label">the approach</h2>
+      </div>
+      <div class="min-w-0">
+        <div>
+          <div class="mb-6 tablet:mb-8">
+            <h3>target audience</h3>
+            <p>
+              The ideal customer is a medium-sized business or a startup. They
+              have lots of data needs and they want to either ship products
+              heavily reliant on data and analytics or need to do lots of
+              internal analytics that benefit their main business or non-profit
+              goals.
+            </p>
+          </div>
+        </div>
+        <div class="mb-6 tablet:mb-8">
+          <section class="mb-8">
+            <h3>the structure</h3>
+            <p class="mb-4">
+              For case studies with the same structure I always recommend using
+              the Webflow CMS collections because the template page offers
+              consistency across case studies.
+              <br />
+              In this case however the client decided to use static pages
+              instead of dynamic ones.
+              <br />
+              <br />
+              <strong>
+                Main navigation
+                <br />
+              </strong>
+              The main navigation of the Portfolio is an expandable menu with
+              the case studies. With this solution the user can easily access
+              the landing page and browse between the projects. <br />
+              <br />
+              <strong>
+                View navigation
+                <br />
+              </strong>
+              The portfolio section showcases case studies across three levels
+              of detail. Since this structure is an unconventional approach to
+              presenting information, the challenge was to design a visual
+              solution that clearly communicates the navigation flow and manages
+              user expectations.
+              <br />
+              From a SEO and marketing perspective, we decided to integrate the
+              three views into a single page. This approach ensures that all
+              views share the same URL, allowing customized transitions between
+              them.
+            </p>
+            <ResponsiveImage
+              src="/images/Screenshot-2024-10-29-at-19.10.13.png"
+              sizes="(max-width: 479px) 47vw, (max-width: 767px) 62.4765625px, (max-width: 991px) 22vw, (max-width: 1279px) 23vw, (max-width: 1919px) 24vw, 16vw"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              class="mx-auto w-1/2 object-contain"
+            />
+          </section>
+        </div>
+      </div>
+      <div>
+        <h2 class="section-label">View implementation</h2>
+      </div>
+      <div class="min-w-0">
+        <div class="mb-6 tablet:mb-8">
+          <div class="mb-8">
+            <p>
+              Webflow as a no-code design and development tool known for its
+              flexibility and control over design elements. Webflow’s Designer
+              was used to build the layout and styling while ensuring responsive
+              design across devices.
+            </p>
+          </div>
+          <section class="mb-8">
+            <h3>navigation between the views</h3>
+            <p class="mb-6 tablet:mb-8">
+              Technically, the three layers of content are stacked on top of one
+              another, with each layer occupying the full viewport. Initially,
+              only the summary view is visible. As the user zooms in, the more
+              detailed view appears while the summary view is hidden. The user
+              can then navigate through the visible layer using scrolling.
+              Similarly, when zooming out, the detailed view is concealed and a
+              less detailed view is shown.
+              <br />
+              <br />
+              Since we decided to integrate the three views into a single page I
+              had the possibility to play around with the animations. The user
+              zooms in and out between the views, the goal was to recreate this
+              effect on click.The Zoom in animation from Summary view to Key
+              subject view scales up the window as you would dive into the
+              details. The animation from Key subject view to Detailed view
+              zooms in and grows the project window to full screen. The
+              animations make it easier to understand the structure of the
+              information and the navigation between them.
+              <br />
+              <br />
+              The navigation between the projects and between the views are also
+              accessible by keyboard. We set up a keyboard combination for each
+              action:
+              <br />
+              Previous case study: Ctrl + A<br />
+              Next case study: Ctrl + D<br />
+              Zoom in: Ctrl + S<br />
+              Zoom out: Ctrl + W<br />
+              <br />
+              When the user enters the portfolio, small tooltips are shown to
+              help users navigate around the site. More tooltips show the action
+              of each button on hover interaction.
+            </p>
+            <ResponsiveImage
+              src="/images/Screenshot-2024-10-29-at-19.14.29.png"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              class="mx-auto w-1/2 object-contain"
+            />
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hairline" aria-hidden="true"></div>
+  <div>
+    <div class="editorial-grid mt-8 desktop:col-start-2">
+      <div>
+        <h2 class="section-label">
+          A data story -<br />
+          <span>Redesigning LinkedIn Analytics</span>
+        </h2>
+      </div>
+      <div class="min-w-0">
+        <div class="mb-6 tablet:mb-8">
+          <div class="mb-8">
+            <p class="mb-6 tablet:mb-8">
+              The data story <strong>Redesigning Linkedin Analytics</strong> is
+              not included among the previously presented case studies becuase
+              of its unique theme, but it serves as an engaging example of
+              storytelling through data visualization. <br />
+              The client, an expert in data visualization, proposed an
+              alternative approach to enhance LinkedIn Analytics.
+              <br />
+              <br />I collaborated on this project with a senior designer, who
+              created the animation, while I developed the page, set up the
+              scroll animation, and fine-tuned the timing.
+              <br />
+              <br />
+              For the best experience, viewing on a desktop is recommended.{' '}
+              <br />
+            </p>
+            <a
+              href="https://www.storiesofdata.com/data-stories/redesigning-linkedin-analytics"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-button"
+            >
+              view data story
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ProjectLayout>

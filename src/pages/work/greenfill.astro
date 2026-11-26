@@ -1,0 +1,48 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import ProjectAnimation from '../../components/ProjectAnimation.astro';
+---
+
+<ProjectLayout
+  title="Kata Kovács | Greenfill"
+  image="/images/greenfill_site.jpg"
+>
+  <Fragment slot="title">Greenfill</Fragment>
+  <div>
+    <div class="mt-4 w-full mb-8 tablet:mb-16 max-tablet:mb-8">
+      <ProjectAnimation
+        src="/documents/desktop-intro-loop_2.json"
+        label="Kata Kovács | Greenfill animation"
+        width={2300}
+        height={1294}
+      />
+    </div>
+    <div class="editorial-grid">
+      <div class="min-w-0">
+        <div class="mb-6 tablet:mb-8">
+          <p>100% biodegradable packaging peanuts for a sustainable future</p>
+        </div>
+        <div class="mb-6 tablet:mb-8">
+          <p class="font-bold">Client</p>
+          <p>Greenfill</p>
+        </div>
+        <div class="mb-6 tablet:mb-8">
+          <p class="font-bold">Role</p>
+          <p>visual identity, marketing materials</p>
+        </div>
+        <div class="mb-6 tablet:mb-8">
+          <p class="font-bold">Date</p>
+          <p>2023</p>
+        </div>
+        <a
+          href="https://www.greenfill.ro/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="project-button"
+        >
+          visit website
+        </a>
+      </div>
+    </div>
+  </div>
+</ProjectLayout>

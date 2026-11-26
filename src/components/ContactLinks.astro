@@ -1,0 +1,43 @@
+---
+interface Props {
+  email?: string;
+  menu?: boolean;
+}
+
+const { email = 'hello@katakovacs.com', menu = false } = Astro.props;
+const links = [
+  {
+    label: 'email',
+    detail: email,
+    href: `mailto:${email}?subject=hello%20from%20katakovacs.com`,
+  },
+  { label: 'phone', detail: '+40 748 503 402', href: 'tel:+40748503402' },
+  {
+    label: 'linkedin',
+    href: 'https://www.linkedin.com/in/kata-kov%C3%A1cs-85a8a51b6/',
+    external: true,
+  },
+  {
+    label: 'instagram',
+    href: 'https://www.instagram.com/kvcskt/',
+    external: true,
+  },
+];
+---
+
+{links.map(({ label, detail, href, external }) => (
+  <a
+    href={href}
+    target={external ? '_blank' : undefined}
+    rel={external ? 'noopener noreferrer' : undefined}
+    class="flex items-center gap-2.5 py-1.25 text-cream no-underline hover:text-paper"
+  >
+    <span>{label}</span>
+    {!menu &&
+      (detail ? (
+        <span>{detail}</span>
+      ) : (
+        <img src="/images/arrow2-1.svg" width="15" height="15" alt="" />
+      ))}
+  </a>
+))}

@@ -1,0 +1,21 @@
+---
+import LightboxImage from './LightboxImage.astro';
+import type { Photo } from '../data/photos';
+
+interface Props {
+  photos: Photo[];
+}
+
+const { photos } = Astro.props;
+---
+
+<div class="mt-12 columns-2 gap-2.5 compact:columns-3 compact:gap-5">
+  {photos.map((photo) => (
+    <LightboxImage
+      group="film photography"
+      sizes="(min-width: 1920px) 22vw, (min-width: 480px) 33vw, 50vw"
+      widths={[256, 400, 640, 960, 1280]}
+      {...photo}
+    />
+  ))}
+</div>

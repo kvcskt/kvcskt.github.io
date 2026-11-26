@@ -1,0 +1,85 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ResponsiveImage from '../components/ResponsiveImage.astro';
+import workProjects from '../data/work-projects';
+import WorkList from '../components/WorkList.astro';
+import PersonalProjects from '../components/PersonalProjects.astro';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  name: 'Kata Kovács',
+  url: '/',
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Kata Kovács',
+    description:
+      'UX/UI designer based in Zürich. I live precisely at the intersection of pixels and code. From Webflow builds to UX/UI design and brand identities, I turn ideas into things people can actually use.',
+    jobTitle: 'UX/UI Designer and Web Developer',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Zürich',
+    },
+    email: 'hello@katakovacs.com',
+    telephone: '+40748503402',
+    image: '/images/about.gif',
+    sameAs: [
+      'https://www.linkedin.com/in/kata-kov%C3%A1cs-85a8a51b6/',
+      'https://www.instagram.com/kvcskt/',
+    ],
+  },
+};
+---
+
+<SiteLayout
+  title="Kata Kovács"
+  description="Portfolio of Kata Kovács, a UX/UI designer and web developer."
+  {schema}
+>
+  <section class="page-section flex min-h-svh flex-col justify-center pt-header pb-0 max-compact:pt-31.5">
+    <div
+      class="editorial-grid mb-6 tablet:mb-8 items-stretch desktop:items-end max-tablet:gap-5 max-tablet:mb-12"
+      data-intro
+    >
+      <ResponsiveImage
+        src="/images/Frame1.webp"
+        sizes="(min-width: 1920px) 32vw, (min-width: 992px) 50vw, (min-width: 768px) 100vw, (min-width: 480px) 50vw, 60vw"
+        alt="Portrait of Kata Kovács"
+        fetchpriority="high"
+        class="self-end border border-ink max-compact:w-3/5 compact:max-tablet:w-1/2"
+      />
+      <div class="xl:max-wide:w-2/3">
+        <h1 class="text-5xl/none max-compact:text-section tablet:max-desktop:text-[5rem]/none">
+          Hi, I'm Kata
+          <br />
+        </h1>
+        <p class="editorial-heading">
+          UX/UI designer with 7+ years delivering end-to-end digital products,
+          from discovery workshops and user research through Figma prototypes
+          and high-fidelity UI to developer handoff. Experienced in UX auditing,
+          user interviews, scalable design systems, and close collaboration with
+          stakeholders and developers. BEng in Computer Science; currently
+          completing a CAS in UI/UX Design at ZHdK.
+          <br />
+          Outside of work, I trade the screen for the outdoors: swimming,
+          hiking, analog camera slung over my shoulder, chasing inspiration in
+          nature and new cultures.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section id="portfolio" class="page-section flex flex-col">
+    <div class="flex items-end justify-between">
+      <h2 class="mb-0 leading-[.8] mt-0 text-section font-normal compact:text-8xl tablet:text-9xl wide:text-display">
+        work
+      </h2>
+    </div>
+    <div class="mt-20 mb-8">
+      <WorkList projects={workProjects.featured} />
+    </div>
+    <a href="/work" class="project-button self-end">
+      view all
+    </a>
+  </section>
+  <PersonalProjects />
+</SiteLayout>

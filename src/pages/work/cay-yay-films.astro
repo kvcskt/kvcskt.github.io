@@ -1,0 +1,62 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import ProjectAnimation from '../../components/ProjectAnimation.astro';
+---
+
+<ProjectLayout title="Kata Kovács | CAY/YAY Films" image="/images/cay_site.jpg">
+  <Fragment slot="title">CAY/YAY Films</Fragment>
+  <div>
+    <div class="mt-4 w-full mb-8 tablet:mb-16 max-tablet:mb-8">
+      <ProjectAnimation
+        src="/documents/logo_switch.json"
+        label="Kata Kovács | CAY/YAY Films animation"
+        width={800}
+        height={350}
+      />
+    </div>
+    <div class="editorial-grid">
+      <div>
+        <h2 class="section-label">the context</h2>
+      </div>
+      <div class="min-w-0">
+        <div class="mb-6 tablet:mb-8">
+          <section class="mb-8">
+            <h3>the client</h3>
+            <p class="mb-4">
+              CAY Films is a distributor of films in Romania and they offer
+              eclectic experiences on big screens. YAY Films is dedicated to
+              young audiences and families. Here you can find curated films and
+              animations, but also educational materials.
+            </p>
+            <a
+              href="https://www.cayfilms.ro/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-button"
+            >
+              visit website
+            </a>
+          </section>
+          <section class="mb-8">
+            <h3>the goal</h3>
+            <p>
+              The goal was to create a clear, easy-to-navigate website that
+              hosts both CAY and YAY sites, and provides an easy transition
+              between the two sibling brands.
+            </p>
+          </section>
+          <section class="mb-8">
+            <h3>my role</h3>
+            <p>
+              As a Webflow developer, my role was to refine the user experience
+              and implement the design with pixel-perfect precision.
+              <br />
+              <br />
+              <strong>• webdevelopment</strong>
+            </p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</ProjectLayout>

@@ -1,0 +1,46 @@
+---
+import ProjectLayout from '../layouts/ProjectLayout.astro';
+import filmPhotos from '../data/film-photos.json';
+import PhotoGallery from './PhotoGallery.astro';
+import Lightbox from './Lightbox.astro';
+
+interface Props {
+  legacy?: boolean;
+}
+
+const { legacy = false } = Astro.props;
+---
+
+<ProjectLayout
+  title={`Kata Kovács | ${legacy ? 'analog' : 'Analog'} photography`}
+  description="Gallery of analog photos shot by Kata Kovács."
+>
+  <Fragment slot="before-title">
+    {legacy && (
+      <a
+        href="/work"
+        class="mb-7.5 flex items-center gap-2.5 font-normal text-ink no-underline hover:underline tablet:absolute tablet:top-25 tablet:left-gutter"
+      >
+        <img src="/images/Group-3_1.svg" alt="" width="20" height="20" />
+        back
+      </a>
+    )}
+  </Fragment>
+  <Fragment slot="title">
+    film
+    <br />
+    photography
+  </Fragment>
+  <div class="editorial-grid pt-4 tablet:pt-12">
+    <p class="mb-6 min-w-0 tablet:mb-8 desktop:col-start-2">
+      A few years ago I received a Zorki4 camera from my grandfather and I
+      started experimenting with it. Although it broke down quickly, I knew I
+      didn't want to stop, so it was replaced by an Olympus OM1n.
+      <br />
+      The following pictures are fragments of memories and explorations of
+      light. Enjoy! :)
+    </p>
+  </div>
+  <PhotoGallery photos={filmPhotos} />
+  <Lightbox />
+</ProjectLayout>

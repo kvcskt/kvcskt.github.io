@@ -1,0 +1,39 @@
+---
+interface Props {
+  src: string;
+  poster: string;
+  label: string;
+}
+
+const { src, poster, label } = Astro.props;
+---
+
+<video
+  data-project-video
+  class="mt-4 aspect-video w-full bg-ink object-cover"
+  poster={poster}
+  muted
+  loop
+  playsinline
+  controls
+  preload="none"
+  aria-label={label}
+>
+  <source src={src} type="video/mp4" />
+</video>
+
+<script>
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!motion.matches) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        (target as HTMLVideoElement).play().catch(() => {});
+      }
+    });
+    document
+      .querySelectorAll('video[data-project-video]')
+      .forEach((video) => observer.observe(video));
+  }
+</script>

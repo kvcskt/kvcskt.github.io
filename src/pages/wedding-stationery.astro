@@ -1,0 +1,96 @@
+---
+import ProjectLayout from '../layouts/ProjectLayout.astro';
+import LightboxImage from '../components/LightboxImage.astro';
+import Lightbox from '../components/Lightbox.astro';
+---
+
+<ProjectLayout
+  title="Kata Kovács | wedding stationery"
+  description="Personalized wedding stationery created by Kata Kovács."
+>
+  <Fragment slot="title">wedding stationery</Fragment>
+  <div class="pt-4 tablet:pt-12">
+    <div class="editorial-grid">
+      <div class="min-w-0 desktop:col-start-2">
+        <div class="mb-6 tablet:mb-8">
+          <p>
+            A good friend of mine was getting married and he asked me to design
+            the wedding stationery. They wanted something elegant and simple,
+            that's why they chose the eucalypt as the main motive.
+            <br />
+            <br />
+            First I painted some eucalypts with watercolour and created the key
+            visual. Then based on this, I designed the invitation, table
+            numbers, sitting plan, the menu and event timeline, to which custom
+            illustrations were added.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mt-20">
+    <LightboxImage
+      src="/images/VLT08333.jpg"
+      alt="Wedding stationery 1"
+      group="wedding stationery"
+    />
+    <div class="mb-5 flex gap-2.5 compact:gap-5">
+      <LightboxImage
+        src="/images/TimiVali_wedding_0014.jpg"
+        alt="Wedding stationery 2"
+        group="wedding stationery"
+        pair
+      />
+      <LightboxImage
+        src="/images/TimiVali_wedding_0797.jpeg"
+        alt="Wedding stationery 3"
+        group="wedding stationery"
+        pair
+      />
+    </div>
+    <LightboxImage
+      src="/images/TimiVali_wedding_0746.jpg"
+      alt="Wedding stationery 4"
+      group="wedding stationery"
+    />
+    <div class="mb-5 flex gap-2.5 compact:gap-5">
+      <LightboxImage
+        src="/images/TimiVali_wedding_0808.jpeg"
+        alt="Wedding stationery 5"
+        group="wedding stationery"
+        pair
+      />
+      <LightboxImage
+        src="/images/TimiVali_wedding_0786.jpg"
+        alt="Wedding stationery 6"
+        group="wedding stationery"
+        pair
+      />
+    </div>
+    <LightboxImage
+      src="/images/TimiVali_wedding_0749.jpeg"
+      alt="Wedding stationery 7"
+      group="wedding stationery"
+    />
+    <div class="mb-5 flex gap-2.5 compact:gap-5">
+      <LightboxImage
+        src="/images/TimiVali_wedding_0777.jpg"
+        alt="Wedding stationery 8"
+        group="wedding stationery"
+        pair
+      />
+      <LightboxImage
+        src="/images/TimiVali_wedding_0813.jpeg"
+        alt="Wedding stationery 9"
+        group="wedding stationery"
+        pair
+      />
+    </div>
+    <LightboxImage
+      src="/images/TimiVali_wedding_0745.jpg"
+      alt="Wedding stationery 10"
+      group="wedding stationery"
+    />
+  </div>
+  <Lightbox />
+</ProjectLayout>

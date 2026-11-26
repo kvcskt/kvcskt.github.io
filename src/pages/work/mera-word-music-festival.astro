@@ -1,0 +1,76 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import ProjectVideo from '../../components/ProjectVideo.astro';
+---
+
+<ProjectLayout
+  title="Méra Word Music Festival"
+  image="/images/mera_site_v2.jpg"
+>
+  <Fragment slot="title">
+    Méra World
+    <br />
+    Music Festival
+  </Fragment>
+  <div>
+    <div class="mt-4 w-full mb-8 tablet:mb-16 max-tablet:mb-8">
+      <ProjectVideo
+        src="/videos/mera_header_video_v6-transcode.mp4"
+        poster="/videos/mera_header_video_v6-poster-00001.jpg"
+        label="Méra World Music Festival website preview"
+      />
+    </div>
+    <div class="editorial-grid">
+      <div>
+        <h2 class="section-label">the context</h2>
+      </div>
+      <div class="min-w-0">
+        <div class="mb-6 tablet:mb-8">
+          <section class="mb-8">
+            <h3>the client</h3>
+            <p class="mb-4">
+              For a few days in August, Méra is at the center of the world. The
+              World Music Festival of Transylvania celebrates people, music,
+              different cultures and stories. Here you can meet the very best of
+              World Music on the Barn Stage.
+              <br />
+              The goal is to show the magic of the Kalotaszeg region to the
+              world, while bringing bits of the whole world into the backyards
+              of Mera villagers.
+            </p>
+            <a
+              href="https://www.meraworldmusic.com/en"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-button"
+            >
+              visit website
+            </a>
+          </section>
+          <section class="mb-8">
+            <h3>the goal</h3>
+            <p>
+              The goal is to show the magic of the Kalotaszeg region to the
+              world, while bringing bits of the whole world into the backyards
+              of Mera villagers.
+            </p>
+          </section>
+          <section class="mb-8">
+            <h3>my role</h3>
+            <p>
+              As a Webflow developer, my role was to refine the user experience
+              and implement the design with pixel-perfect precision.
+              <br />
+              <br />
+              <strong>• webdevelopment</strong>
+            </p>
+          </section>
+          <section class="mb-8">
+            <h3>colleagues</h3>
+            <p>Jakab Eszter, Bakos Tamás</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</ProjectLayout>
